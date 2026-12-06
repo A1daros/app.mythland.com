@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/A1daros/app.mythland.com/compare/v0.4.0...v0.5.0) (2026-12-06)
+
+
+### Features
+
+* add filters, sorting and pagination to figurines api ([#13](https://github.com/A1daros/app.mythland.com/issues/13)) ([2d5b77d](https://github.com/A1daros/app.mythland.com/commit/2d5b77d1c8f206ceb2042384bfa847ede7b68956))
+
 ## [0.4.0](https://github.com/A1daros/MythLand/compare/v0.3.0...v0.4.0) (2026-12-06)
 
 
