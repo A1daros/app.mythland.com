@@ -26,12 +26,46 @@ export const figurineSummarySchema = z.object({
   image: z.object({ url: z.string(), alt: z.string() }),
 })
 
+export const figurineSortSchema = z.enum(['new', 'price-asc', 'price-desc'])
+
+// Filter values are slugs that the API lists in its facets, so the frontend does not hard-code them.
+export const figurineQuerySchema = z.object({
+  pantheon: z.array(z.string()).optional(),
+  type: z.array(z.string()).optional(),
+  size: z.array(z.string()).optional(),
+  inStock: z.boolean().optional(),
+  sort: figurineSortSchema.optional(),
+  page: z.number().int().positive().optional(),
+  limit: z.number().int().positive().optional(),
+})
+
+// count: how many figurines match this option together with the filters of the other groups.
+export const facetOptionSchema = z.object({
+  value: z.string(),
+  label: z.string(),
+  count: z.number().int().nonnegative(),
+})
+
+export const figurineFacetsSchema = z.object({
+  pantheon: z.array(facetOptionSchema),
+  type: z.array(facetOptionSchema),
+  size: z.array(facetOptionSchema),
+})
+
 export const figurineListSchema = z.object({
   items: z.array(figurineSummarySchema),
+  total: z.number().int().nonnegative(),
+  page: z.number().int().positive(),
+  limit: z.number().int().positive(),
+  facets: figurineFacetsSchema,
 })
 
 export type Price = z.infer<typeof priceSchema>
 export type Availability = z.infer<typeof availabilitySchema>
 export type HeightRange = z.infer<typeof heightRangeSchema>
 export type FigurineSummary = z.infer<typeof figurineSummarySchema>
+export type FigurineSort = z.infer<typeof figurineSortSchema>
+export type FigurineQuery = z.infer<typeof figurineQuerySchema>
+export type FacetOption = z.infer<typeof facetOptionSchema>
+export type FigurineFacets = z.infer<typeof figurineFacetsSchema>
 export type FigurineList = z.infer<typeof figurineListSchema>
