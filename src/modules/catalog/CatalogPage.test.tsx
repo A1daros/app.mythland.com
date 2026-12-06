@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
+import type { FigurineList } from '@/features/catalog'
 import { server } from '@/mocks/server'
 import { apiUrl } from '@/shared/api'
 import { renderRoute } from '@/test/renderRoute'
@@ -25,11 +26,21 @@ describe('CatalogPage', () => {
 
     const athena = await findCard('Афіна')
     expect(within(athena).queryByLabelText(/Стара ціна/)).not.toBeInTheDocument()
-    expect(screen.getAllByRole('article')).toHaveLength(4)
+    expect(screen.getAllByRole('article')).toHaveLength(12)
   })
 
   it('shows an empty state when there are no figurines', async () => {
-    server.use(http.get(apiUrl('/figurines'), () => HttpResponse.json({ items: [] })))
+    server.use(
+      http.get(apiUrl('/figurines'), () =>
+        HttpResponse.json<FigurineList>({
+          items: [],
+          total: 0,
+          page: 1,
+          limit: 12,
+          facets: { pantheon: [], type: [], size: [] },
+        }),
+      ),
+    )
 
     renderRoute('/figurines')
 

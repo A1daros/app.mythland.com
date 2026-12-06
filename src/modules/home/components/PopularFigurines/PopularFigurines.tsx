@@ -8,8 +8,8 @@ import styles from './PopularFigurines.module.scss'
 const POPULAR_COUNT = 4
 
 export const PopularFigurines = () => {
-  const { data, isPending, isError, refetch } = useFigurines()
-  const figurines = data?.items.slice(0, POPULAR_COUNT) ?? []
+  const { data, isPending, isError, refetch } = useFigurines({ limit: POPULAR_COUNT })
+  const figurines = data?.items ?? []
 
   return (
     <section className={styles.section} aria-labelledby="popular-title">
