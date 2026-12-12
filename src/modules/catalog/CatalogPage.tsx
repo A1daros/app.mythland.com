@@ -3,9 +3,11 @@ import { Button } from '@/shared/ui/Button'
 import { Loader } from '@/shared/ui/Loader'
 import { PageContent } from '@/shared/ui/PageContent'
 import styles from './CatalogPage.module.scss'
+import { useCatalogParams } from './hooks/useCatalogParams'
 
 export const CatalogPage = () => {
-  const { data, isPending, isError, refetch } = useFigurines()
+  const { query } = useCatalogParams()
+  const { data, isPending, isError, refetch } = useFigurines(query)
 
   return (
     <PageContent className={styles.page}>

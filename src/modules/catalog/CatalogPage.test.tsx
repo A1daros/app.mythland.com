@@ -29,6 +29,16 @@ describe('CatalogPage', () => {
     expect(screen.getAllByRole('article')).toHaveLength(12)
   })
 
+  it('applies filters and sort from the URL', async () => {
+    renderRoute('/figurines?pantheon=greek&type=god&sort=price-desc')
+
+    await screen.findByRole('link', { name: 'Зевс Громовержець' })
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'Посейдон',
+      'Зевс Громовержець',
+    ])
+  })
+
   it('shows an empty state when there are no figurines', async () => {
     server.use(
       http.get(apiUrl('/figurines'), () =>
