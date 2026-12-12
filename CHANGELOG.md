@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/A1daros/app.mythland.com/compare/v0.5.0...v0.6.0) (2026-12-12)
+
+
+### Features
+
+* read catalog filters and sort from url search params ([#15](https://github.com/A1daros/app.mythland.com/issues/15)) ([56fcc33](https://github.com/A1daros/app.mythland.com/commit/56fcc331b463ff10a61f6f01c4bc5ca71893c792))
+
 ## [0.5.0](https://github.com/A1daros/app.mythland.com/compare/v0.4.0...v0.5.0) (2026-12-06)
 
 
