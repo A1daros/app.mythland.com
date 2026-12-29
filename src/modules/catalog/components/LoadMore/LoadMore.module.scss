@@ -1,0 +1,17 @@
+.loadMore {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+  padding-top: var(--space-6);
+}
+
+.progress {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.error {
+  color: var(--color-danger);
+  text-align: center;
+}

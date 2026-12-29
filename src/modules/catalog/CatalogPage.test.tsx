@@ -31,7 +31,7 @@ describe('CatalogPage', () => {
 
     const athena = await findCard('Афіна')
     expect(within(athena).queryByLabelText(/Стара ціна/)).not.toBeInTheDocument()
-    expect(screen.getAllByRole('article')).toHaveLength(12)
+    expect(screen.getAllByRole('article')).toHaveLength(9)
   })
 
   it('applies filters and sort from the URL', async () => {
@@ -155,7 +155,7 @@ describe('CatalogPage', () => {
     const results = screen.getByRole('region', { name: 'Результати' })
     expect(await screen.findByText('Оновлюємо результати…')).toBeInTheDocument()
     expect(results).toHaveAttribute('aria-busy', 'true')
-    expect(cardNames()).toHaveLength(12)
+    expect(cardNames()).toHaveLength(9)
 
     await waitForTotal('Знайдено 5 фігурок')
     expect(results).toHaveAttribute('aria-busy', 'false')
@@ -176,5 +176,56 @@ describe('CatalogPage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Спробувати ще раз' }))
     await waitForTotal('Знайдено 5 фігурок')
+  })
+
+  it('loads more figurines and moves focus to the first new one', async () => {
+    const { user } = renderRoute('/figurines')
+
+    expect(await screen.findByText('Показано 9 з 12')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Показати ще' }))
+
+    const firstNew = await screen.findByRole('link', { name: 'Посейдон' })
+    expect(cardNames()).toHaveLength(12)
+    expect(cardNames()[0]).toBe('Зевс Громовержець')
+    expect(firstNew).toHaveFocus()
+    expect(screen.queryByRole('button', { name: 'Показати ще' })).not.toBeInTheDocument()
+  })
+
+  it('has no load more button when everything fits on one page', async () => {
+    renderRoute('/figurines?pantheon=greek')
+    await waitForTotal('Знайдено 5 фігурок')
+
+    expect(screen.queryByRole('button', { name: 'Показати ще' })).not.toBeInTheDocument()
+  })
+
+  it('starts from the first page again after a filter change', async () => {
+    const { user } = renderRoute('/figurines')
+    await user.click(await screen.findByRole('button', { name: 'Показати ще' }))
+    await screen.findByRole('link', { name: 'Посейдон' })
+
+    await user.click(screen.getByRole('checkbox', { name: 'Грецький' }))
+    await waitForTotal('Знайдено 5 фігурок')
+    await user.click(screen.getByRole('checkbox', { name: 'Грецький' }))
+
+    expect(await screen.findByText('Показано 9 з 12')).toBeInTheDocument()
+    expect(cardNames()).toHaveLength(9)
+  })
+
+  it('keeps the loaded cards when the next page fails', async () => {
+    const { user } = renderRoute('/figurines')
+    const loadMore = await screen.findByRole('button', { name: 'Показати ще' })
+    server.use(
+      http.get(apiUrl('/figurines'), () => new HttpResponse(null, { status: 500 }), { once: true }),
+    )
+
+    await user.click(loadMore)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Не вдалося завантажити ще фігурки.')
+    expect(cardNames()).toHaveLength(9)
+
+    await user.click(screen.getByRole('button', { name: 'Показати ще' }))
+    await screen.findByRole('link', { name: 'Посейдон' })
+    expect(cardNames()).toHaveLength(12)
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 })
