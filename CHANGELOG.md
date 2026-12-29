@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.6.0](https://github.com/A1daros/app.mythland.com/compare/v0.5.0...v0.6.0) (2026-12-29)
+
+
+### Features
+
+* add catalog filters, sorting and active filter chips ([#18](https://github.com/A1daros/app.mythland.com/issues/18)) ([69bb172](https://github.com/A1daros/app.mythland.com/commit/69bb1723d14b2ac55df6e665cad5d38318558f7a))
+* add checkbox, select, chip and breadcrumbs ui components ([#17](https://github.com/A1daros/app.mythland.com/issues/17)) ([fbed693](https://github.com/A1daros/app.mythland.com/commit/fbed693a5560ccf20f290e1c7f1b5d8331ac8ec3))
+* add full-screen filters dialog for mobile catalog ([#20](https://github.com/A1daros/app.mythland.com/issues/20)) ([926846c](https://github.com/A1daros/app.mythland.com/commit/926846c32e8d0631e5b836ad91bd5dc261d1c762))
+* add load more button to catalog ([#19](https://github.com/A1daros/app.mythland.com/issues/19)) ([ad20942](https://github.com/A1daros/app.mythland.com/commit/ad2094279bc81102f02cd533b40c6b920f28e858))
+* read catalog filters and sort from url search params ([#15](https://github.com/A1daros/app.mythland.com/issues/15)) ([56fcc33](https://github.com/A1daros/app.mythland.com/commit/56fcc331b463ff10a61f6f01c4bc5ca71893c792))
+
 ## [0.5.0](https://github.com/A1daros/app.mythland.com/compare/v0.4.0...v0.5.0) (2026-12-06)
 
 
