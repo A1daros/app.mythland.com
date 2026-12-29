@@ -1,6 +1,7 @@
 export { FigurineCard } from './components/FigurineCard'
 export { FigurineGrid } from './components/FigurineGrid'
 export { catalogKeys, useFigurines } from './hooks/useFigurines'
+export { useForgetHiddenFigurineLists, useInfiniteFigurines } from './hooks/useInfiniteFigurines'
 export {
   figurineListSchema,
   figurineQuerySchema,
