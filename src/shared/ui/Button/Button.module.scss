@@ -89,3 +89,24 @@
     }
   }
 }
+
+// Declared after the sizes so its own height and padding win over .md / .lg.
+.text {
+  min-height: 44px;
+  padding: 0;
+  font-size: var(--font-size-control);
+  color: var(--color-accent);
+  background-color: transparent;
+
+  @include hover {
+    color: var(--color-accent-hover);
+  }
+
+  &:active {
+    color: var(--color-accent-active);
+  }
+
+  &:disabled {
+    color: var(--color-text-disabled);
+  }
+}
