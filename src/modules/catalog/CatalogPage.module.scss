@@ -1,16 +1,56 @@
-.page {
+@use '@/styles/mixins' as *;
+
+.intro {
+  background-color: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.introContent {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-3);
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-9);
 }
 
 .title {
   font-size: var(--font-size-4xl);
+  line-height: var(--line-height-title);
+
+  @include from(md) {
+    font-size: var(--font-size-page-title);
+  }
 }
 
-.error {
+.lead {
+  max-width: 620px;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-9);
+  align-items: start;
+  padding-top: var(--space-9);
+  padding-bottom: var(--space-14);
+
+  @include from(lg) {
+    grid-template-columns: 264px minmax(0, 1fr);
+  }
+}
+
+.results {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.list {
+  transition: opacity var(--transition-fast);
+}
+
+.stale {
+  opacity: var(--opacity-stale);
 }

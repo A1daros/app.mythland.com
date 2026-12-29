@@ -29,7 +29,7 @@ Do **not** run `git push`, `gh pr create` or any command that changes the reposi
 
 ## Title rules
 
-- Same format as commit messages (see `.claude/commands/commit-msg.md`): `<type>: <subject>`, English, imperative, lowercase after the colon, no trailing period, at most 72 characters.
+- Same format as the first line of commit messages (see `.claude/commands/commit-msg.md`): `<type>: <subject>`, English, imperative, lowercase after the colon, no trailing period, at most 72 characters.
 - Choose the type that describes the PR as a whole.
 
 ## Description template

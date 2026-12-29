@@ -1,51 +1,13 @@
 import { useCallback, useMemo } from 'react'
 import { useSearchParams } from 'react-router'
-import { z } from 'zod'
-import { figurineSortSchema, type FigurineQuery, type FigurineSort } from '@/features/catalog'
-
-export const filterGroups = ['pantheon', 'type', 'size'] as const
-export type FilterGroup = (typeof filterGroups)[number]
-
-export const DEFAULT_SORT: FigurineSort = 'new'
-
-// Filter values are API slugs, so the URL check is only their shape: the API ignores slugs it does not know.
-const slugSchema = z.string().regex(/^[a-z0-9-]+$/)
-
-const listParamSchema = z
-  .array(z.string())
-  .transform((values) =>
-    [...new Set(values)].filter((value) => slugSchema.safeParse(value).success),
-  )
-
-const catalogParamsSchema = z.object({
-  pantheon: listParamSchema,
-  type: listParamSchema,
-  size: listParamSchema,
-  inStock: z
-    .string()
-    .optional()
-    .transform((value) => value === 'true'),
-  sort: figurineSortSchema.catch(DEFAULT_SORT),
-})
-
-export type CatalogParams = z.infer<typeof catalogParamsSchema>
-
-const parseCatalogParams = (search: URLSearchParams): CatalogParams =>
-  catalogParamsSchema.parse({
-    pantheon: search.getAll('pantheon'),
-    type: search.getAll('type'),
-    size: search.getAll('size'),
-    inStock: search.get('inStock') ?? undefined,
-    sort: search.get('sort') ?? undefined,
-  })
-
-const toQuery = ({ pantheon, type, size, inStock, sort }: CatalogParams): FigurineQuery => ({
-  ...(pantheon.length > 0 && { pantheon }),
-  ...(type.length > 0 && { type }),
-  ...(size.length > 0 && { size }),
-  ...(inStock && { inStock }),
-  ...(sort !== DEFAULT_SORT && { sort }),
-})
+import type { FigurineSort } from '@/features/catalog'
+import {
+  DEFAULT_SORT,
+  filterGroups,
+  parseCatalogParams,
+  toQuery,
+  type FilterGroup,
+} from '../catalogParams'
 
 // Updates change only their own keys, so other parameters (UTM tags from social links) stay in the URL.
 export const useCatalogParams = () => {
@@ -54,6 +16,8 @@ export const useCatalogParams = () => {
 
   const params = useMemo(() => parseCatalogParams(new URLSearchParams(search)), [search])
   const query = useMemo(() => toQuery(params), [params])
+
+  const hasFilters = params.inStock || filterGroups.some((group) => params[group].length > 0)
 
   const update = useCallback(
     (change: (next: URLSearchParams) => void) =>
@@ -102,5 +66,5 @@ export const useCatalogParams = () => {
     [update],
   )
 
-  return { params, query, toggle, setInStock, setSort, reset }
+  return { params, query, hasFilters, toggle, setInStock, setSort, reset }
 }

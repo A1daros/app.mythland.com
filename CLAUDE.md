@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-MythLand is an online store for 3D-printed figurines of ancient gods and heroes. It also has a built-in guide to their lore and mythology. Right now it is an early Vite + React 19 + TypeScript single-page app scaffold. Routing, the API layer (TanStack Query + Zod), MSW mocks, the layout (header, footer) and the home page are built. The catalog lists mocked figurines; favorites and cart work as client state (Zustand) without pages of their own yet; other pages are placeholders. There is no backend yet.
+MythLand is an online store for 3D-printed figurines of ancient gods and heroes. It also has a built-in guide to their lore and mythology. Right now it is an early Vite + React 19 + TypeScript single-page app scaffold. Routing, the API layer (TanStack Query + Zod), MSW mocks, the layout (header, footer) and the home page are built. The catalog lists mocked figurines with filters, sorting and active filter chips; favorites and cart work as client state (Zustand) without pages of their own yet; other pages are placeholders. There is no backend yet.
 
 ### Planned architecture
 
@@ -22,7 +22,7 @@ MythLand is an online store for 3D-printed figurines of ancient gods and heroes.
 - Never run `git commit` or `git push` on your own. Leave changes uncommitted in the working tree and tell the user what changed. The user commits and pushes. Commit or push only when the user explicitly asks in the current request. An earlier approval does not carry over.
 - Commit message rules live in `.claude/commands/commit-msg.md` (the `/commit-msg` command). Follow them for every commit message, including when the user asks for a commit without running the command.
 - Pull request title and description rules live in `.claude/commands/pr-summary.md` (the `/pr-summary` command). Follow them whenever you write a PR description. Create or update a PR only when the user explicitly asks.
-- PRs are squash-merged, and the PR title becomes the commit title on `main`. So the PR title must follow the commit message rules: release-please reads it to decide the next version (see Releases).
+- PRs are squash-merged, and the PR title becomes the commit title on `main`. The squash description is filled from the branch's commit messages (repository setting `squash_merge_commit_message: COMMIT_MESSAGES`), so their short bullets become the commit body. So the PR title must follow the commit message rules: release-please reads it to decide the next version (see Releases).
 
 ## Tests
 
@@ -113,7 +113,7 @@ src/
   features/               # business logic by domain: catalog, lore, favorites, cart, contact, checkout
                           #   (components/, hooks/, api.ts, schemas.ts, store.ts, index.ts)
   shared/                 # domain-agnostic code
-    ui/                   #   Button/ButtonLink, Container, PageContent, PhotoPlaceholder, Loader, icons…
+    ui/                   #   Button/ButtonLink, Checkbox, Select, Chip, Breadcrumbs, Container, Loader, icons…
     api/                  #   HTTP client (fetch wrapper)
     lib/                  #   utilities (formatPrice, …)
     config/               #   env and app config
@@ -233,7 +233,7 @@ Planned:
 - Global styles live in `src/styles/`:
   - `_tokens.scss`: design tokens as CSS custom properties on `:root` (colors, typography, spacing, radii, shadows, z-index, layout, motion). Keep it plain CSS: block comments only, no `//` comments and no Sass features, because Stylelint parses it as CSS to check `var(--…)` names.
   - `_mixins.scss`: shared mixins: `from($breakpoint)` for mobile-first media queries (`sm` 480, `md` 768, `lg` 1024, `xl` 1280) and `visually-hidden`. Breakpoint values are SCSS variables here, not CSS custom properties, because `var()` does not work inside media queries. This is the only exception to the tokens-as-CSS-variables rule.
-  - `global.scss`: reset (`html`/`body`, `box-sizing` set on `html` and inherited, margins removed from headings, `p` and `ul`; when a page starts using another element with a browser margin, such as `ol` or `figure`, add it to that reset), base typography and the visible `:focus-visible` outline. It loads the tokens. `src/main.tsx` imports it; it is the only global stylesheet.
+  - `global.scss`: reset (`html`/`body`, `box-sizing` set on `html` and inherited, margins removed from headings, `p`, `ul`, `ol`, `dl` and `dd`; when a page starts using another element with a browser margin, such as `figure`, add it to that reset), base typography and the visible `:focus-visible` outline. It loads the tokens. `src/main.tsx` imports it; it is the only global stylesheet.
 - Component styles never load `_tokens.scss` (tokens are global CSS variables already). To use mixins, start the file with `@use '@/styles/mixins' as *;` and write `@include from(md) { … }`.
 - Load Sass files only with `@use` / `@forward`. Never use `@import`; it is deprecated.
 - No magic values. Colors, spacing, font sizes, line heights, letter spacing, fonts, radii and shadows come only from the tokens (`var(--color-accent)`). If a new value is needed, add it to `_tokens.scss` first, then use it. Stylelint checks this (see Tooling).
@@ -246,7 +246,7 @@ Planned:
   - `--font-family-base`: Manrope (400–700) for body text and UI.
   - `--font-family-display`: Forum for headings (global `h1`–`h6`) and the logo.
   - Decorative only, never for readable text, always `aria-hidden`: GFS Didot (Greek inscriptions), Noto Sans Runic (runes), Noto Sans Egyptian Hieroglyphs. They carry each pantheon's style; one text font per pantheon was rejected because the stylized options lack Cyrillic.
-- Buttons: only `Button` / `ButtonLink` from `shared/ui/Button`, with `variant` `primary` (filled accent) or `secondary` (outline) and `size` `md` or `lg`. Never give one button its own hover/active styles; if a new look is needed, add a variant or modifier there.
+- Buttons: only `Button` / `ButtonLink` from `shared/ui/Button`, with `variant` `primary` (filled accent), `secondary` (outline) or `text` (accent text without a box, for minor actions such as resetting filters) and `size` `md` or `lg`. Never give one button its own hover/active styles; if a new look is needed, add a variant or modifier there.
 - Dark sections set `data-surface="dark"`. Global styles switch the focus ring to gold there, and `secondary` buttons switch to their dark look.
 - Interaction states (spec: the "States" artboard of the design canvas):
   - Hover only through the `hover` mixin (`@media (hover: hover)`), so touch screens do not keep a stuck hover.

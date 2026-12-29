@@ -1,32 +1,93 @@
+import clsx from 'clsx'
+import { useRef, useState } from 'react'
 import { FigurineGrid, useFigurines } from '@/features/catalog'
-import { Button } from '@/shared/ui/Button'
+import { Breadcrumbs } from '@/shared/ui/Breadcrumbs'
+import { Container } from '@/shared/ui/Container'
 import { Loader } from '@/shared/ui/Loader'
-import { PageContent } from '@/shared/ui/PageContent'
 import styles from './CatalogPage.module.scss'
+import { ActiveFilters } from './components/ActiveFilters'
+import { CatalogToolbar } from './components/CatalogToolbar'
+import { EmptyResult } from './components/EmptyResult'
+import { FilterPanel } from './components/FilterPanel'
+import { LoadError } from './components/LoadError'
 import { useCatalogParams } from './hooks/useCatalogParams'
 
 export const CatalogPage = () => {
-  const { query } = useCatalogParams()
-  const { data, isPending, isError, refetch } = useFigurines(query)
+  const { params, query, hasFilters, toggle, setInStock, setSort, reset } = useCatalogParams()
+  const { data, isPending, isError, isPlaceholderData, refetch } = useFigurines(query)
+  const resultsRef = useRef<HTMLElement>(null)
+
+  // A failed query has no data, so the last facets are kept: the filters must not vanish on an error.
+  const [facets, setFacets] = useState(data?.facets)
+  if (data && data.facets !== facets) setFacets(data.facets)
+
+  // For buttons that disappear once clicked: without this, keyboard focus would drop to the page start.
+  const thenFocusResults = (action: () => void) => {
+    action()
+    resultsRef.current?.focus({ preventScroll: true })
+  }
+  const handleReset = () => thenFocusResults(reset)
 
   return (
-    <PageContent className={styles.page}>
-      <h1 className={styles.title}>Каталог фігурок</h1>
+    <>
+      <div className={styles.intro}>
+        <Container className={styles.introContent}>
+          <Breadcrumbs items={[{ label: 'Головна', to: '/' }, { label: 'Каталог' }]} />
+          <h1 className={styles.title}>Каталог фігурок</h1>
+          <p className={styles.lead}>
+            Боги й герої трьох пантеонів, надруковані на 3D-принтері. Оберіть міфологію, тип
+            персонажа або розмір.
+          </p>
+        </Container>
+      </div>
 
-      {isPending && <Loader label="Завантажуємо фігурки…" />}
+      <Container className={styles.content}>
+        <FilterPanel
+          params={params}
+          facets={facets}
+          hasFilters={hasFilters}
+          onToggle={toggle}
+          onInStockChange={setInStock}
+          onReset={handleReset}
+        />
 
-      {isError && (
-        <div role="alert" className={styles.error}>
-          <p>Не вдалося завантажити фігурки.</p>
-          <Button variant="secondary" onClick={() => refetch()}>
-            Спробувати ще раз
-          </Button>
-        </div>
-      )}
+        <section
+          ref={resultsRef}
+          tabIndex={-1}
+          aria-label="Результати"
+          aria-busy={isPlaceholderData}
+          className={styles.results}
+        >
+          <CatalogToolbar
+            total={data?.total}
+            isUpdating={isPlaceholderData}
+            sort={params.sort}
+            onSortChange={setSort}
+          />
 
-      {data && data.items.length === 0 && <p>Фігурок поки немає.</p>}
+          {hasFilters && facets && (
+            <ActiveFilters
+              params={params}
+              facets={facets}
+              onRemove={(group, value) => thenFocusResults(() => toggle(group, value))}
+              onInStockRemove={() => thenFocusResults(() => setInStock(false))}
+              onReset={handleReset}
+            />
+          )}
 
-      {data && data.items.length > 0 && <FigurineGrid figurines={data.items} />}
-    </PageContent>
+          {isPending && <Loader label="Завантажуємо фігурки…" showLabel />}
+
+          {isError && <LoadError onRetry={() => refetch()} />}
+
+          {data && (
+            <div className={clsx(styles.list, isPlaceholderData && styles.stale)}>
+              {data.items.length > 0 && <FigurineGrid figurines={data.items} />}
+              {data.items.length === 0 && hasFilters && <EmptyResult onReset={handleReset} />}
+              {data.items.length === 0 && !hasFilters && <p>Фігурок поки немає.</p>}
+            </div>
+          )}
+        </section>
+      </Container>
+    </>
   )
 }

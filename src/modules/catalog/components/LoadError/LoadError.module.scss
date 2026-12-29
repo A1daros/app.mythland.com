@@ -1,0 +1,25 @@
+.error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-danger-soft);
+  border-radius: var(--radius-md);
+}
+
+.icon {
+  color: var(--color-danger);
+}
+
+.title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text {
+  max-width: 380px;
+  color: var(--color-text-muted);
+}
