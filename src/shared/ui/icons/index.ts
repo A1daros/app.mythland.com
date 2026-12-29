@@ -1,6 +1,7 @@
 export {
   AlertIcon,
   CartIcon,
+  CheckIcon,
   ChevronDownIcon,
   CloseIcon,
   CubeIcon,

@@ -130,3 +130,9 @@ export const SlidersIcon = (props: IconProps) => (
     <circle cx="18" cy="18" r="2" />
   </StrokeIcon>
 )
+
+export const CheckIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </StrokeIcon>
+)

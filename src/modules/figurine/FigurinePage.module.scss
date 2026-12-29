@@ -1,0 +1,56 @@
+@use '@/styles/mixins' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-13);
+}
+
+.product {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6) var(--space-11);
+  align-items: start;
+  margin-bottom: var(--space-10);
+
+  @include from(lg) {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+}
+
+.info,
+.intro {
+  display: flex;
+  flex-direction: column;
+}
+
+.info {
+  gap: var(--space-6);
+}
+
+.intro {
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  @include eyebrow;
+
+  color: var(--color-accent);
+}
+
+.title {
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-title);
+
+  @include from(md) {
+    font-size: var(--font-size-page-title);
+  }
+}
+
+.tagline {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}

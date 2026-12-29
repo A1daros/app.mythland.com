@@ -13,3 +13,12 @@ export const pantheonRegions: Record<string, string> = {
 export const getPantheonName = (slug: string) => pantheonNames[slug] ?? slug
 
 export const getPantheonRegion = (slug: string) => pantheonRegions[slug] ?? slug
+
+// "Ще з грецького пантеону"
+const pantheonGenitives: Record<string, string> = {
+  greek: 'грецького',
+  norse: 'скандинавського',
+  egyptian: 'єгипетського',
+}
+
+export const getPantheonGenitive = (slug: string): string | undefined => pantheonGenitives[slug]

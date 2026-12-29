@@ -1,0 +1,1 @@
+export { RelatedFigurines } from './RelatedFigurines'
