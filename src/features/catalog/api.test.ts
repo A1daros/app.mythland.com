@@ -3,8 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { ZodError } from 'zod'
 import { queryFigurines } from '@/mocks/catalog'
 import { server } from '@/mocks/server'
+import { findFigurineDetails } from '@/mocks/figurineDetails'
 import { apiUrl } from '@/shared/api'
-import { getFigurines } from './api'
+import { getFigurine, getFigurines } from './api'
 
 const captureRequestUrl = () => {
   const urls: URL[] = []
@@ -66,5 +67,46 @@ describe('getFigurines', () => {
     )
 
     await expect(getFigurines()).rejects.toBeInstanceOf(ZodError)
+  })
+})
+
+describe('getFigurine', () => {
+  it('returns the details of a figurine', async () => {
+    const figurine = await getFigurine('zeus-thunderer')
+
+    expect(figurine.name).toBe('Зевс Громовержець')
+    expect(figurine.character.slug).toBe('zeus')
+    expect(figurine.options.map((option) => option.name)).toEqual(['height', 'finish'])
+  })
+
+  it('rejects with a 404 for an unknown slug', async () => {
+    await expect(getFigurine('nobody')).rejects.toMatchObject({ name: 'ApiError', status: 404 })
+  })
+
+  it('keeps a slug with special characters inside one path segment', async () => {
+    const slugs: unknown[] = []
+    server.use(
+      http.get(apiUrl('/figurines/:slug'), ({ params }) => {
+        slugs.push(params.slug)
+        return new HttpResponse(null, { status: 404 })
+      }),
+    )
+
+    await getFigurine('a/b?c').catch(() => {})
+
+    expect(slugs).toEqual(['a/b?c'])
+  })
+
+  it.each([
+    ['misses an option', { height: '15' }],
+    ['has an unknown value', { height: '99', finish: 'unpainted' }],
+  ])('fails loudly when a variant %s', async (_, options) => {
+    const figurine = findFigurineDetails('zeus-thunderer')!
+    const variants = [{ ...figurine.variants[0], options }]
+    server.use(
+      http.get(apiUrl('/figurines/:slug'), () => HttpResponse.json({ ...figurine, variants })),
+    )
+
+    await expect(getFigurine('zeus-thunderer')).rejects.toBeInstanceOf(ZodError)
   })
 })
