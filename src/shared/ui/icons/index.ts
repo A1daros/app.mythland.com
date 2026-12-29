@@ -1,4 +1,5 @@
 export {
+  AlertIcon,
   CartIcon,
   ChevronDownIcon,
   CloseIcon,
@@ -9,6 +10,7 @@ export {
   ImageIcon,
   InstagramIcon,
   MailIcon,
+  SearchMinusIcon,
   TikTokIcon,
   TruckIcon,
 } from './icons'

@@ -1,13 +1,11 @@
 .list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-6);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-9) var(--space-6);
   padding: 0;
   list-style: none;
 }
 
 .item {
-  flex: 1 1 240px;
   min-width: 0;
-  max-width: 100%;
 }

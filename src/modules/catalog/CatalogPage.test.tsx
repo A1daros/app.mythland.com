@@ -1,7 +1,8 @@
-import { screen, within } from '@testing-library/react'
-import { http, HttpResponse } from 'msw'
+import { screen, waitFor, within } from '@testing-library/react'
+import { delay, http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import type { FigurineList } from '@/features/catalog'
+import { queryFigurines } from '@/mocks/catalog'
 import { server } from '@/mocks/server'
 import { apiUrl } from '@/shared/api'
 import { renderRoute } from '@/test/renderRoute'
@@ -10,6 +11,10 @@ const findCard = async (name: string) => {
   const link = await screen.findByRole('link', { name })
   return link.closest('article') as HTMLElement
 }
+
+const cardNames = () => screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
+
+const waitForTotal = (text: string) => screen.findByText(text)
 
 describe('CatalogPage', () => {
   it('lists figurines with links, prices and old prices', async () => {
@@ -70,5 +75,106 @@ describe('CatalogPage', () => {
 
     expect(await screen.findByRole('link', { name: 'Афіна' })).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('filters with checkboxes and keeps focus on the clicked one', async () => {
+    const { user, router } = renderRoute('/figurines')
+    await waitForTotal('Знайдено 12 фігурок')
+
+    const norse = screen.getByRole('checkbox', { name: 'Скандинавський' })
+    await user.click(norse)
+    await waitForTotal('Знайдено 4 фігурки')
+
+    expect(router.state.location.search).toBe('?pantheon=norse')
+    expect(norse).toBeChecked()
+    expect(norse).toHaveFocus()
+    expect(cardNames()).toEqual(['Одін', 'Тор', 'Фрейя', 'Локі'])
+  })
+
+  it('disables options without figurines unless they are checked', async () => {
+    renderRoute('/figurines?type=heroine')
+    await waitForTotal('Нічого не знайдено')
+
+    expect(screen.getByRole('checkbox', { name: 'Героїня' })).toBeEnabled()
+    expect(screen.getByRole('checkbox', { name: 'Грецький' })).toBeDisabled()
+  })
+
+  it('removes one filter with its chip', async () => {
+    const { user, router } = renderRoute('/figurines?pantheon=greek&type=god&inStock=true')
+    await waitForTotal('Знайдено 2 фігурки')
+
+    const chips = within(screen.getByRole('list', { name: 'Вибрані фільтри' }))
+    expect(chips.getAllByRole('button').map((chip) => chip.textContent)).toEqual([
+      'Грецький',
+      'Бог',
+      'Лише в наявності',
+    ])
+
+    await user.click(chips.getByRole('button', { name: 'Прибрати фільтр «Бог»' }))
+    await waitForTotal('Знайдено 3 фігурки')
+
+    expect(router.state.location.search).toBe('?pantheon=greek&inStock=true')
+    expect(screen.getByRole('region', { name: 'Результати' })).toHaveFocus()
+  })
+
+  it('resets filters from the empty result', async () => {
+    const { user, router } = renderRoute('/figurines?type=heroine&sort=price-asc')
+
+    await user.click(await screen.findByRole('button', { name: 'Скинути фільтри' }))
+    await waitForTotal('Знайдено 12 фігурок')
+
+    expect(router.state.location.search).toBe('?sort=price-asc')
+    expect(screen.queryByRole('list', { name: 'Вибрані фільтри' })).not.toBeInTheDocument()
+  })
+
+  it('sorts figurines', async () => {
+    const { user, router } = renderRoute('/figurines?pantheon=norse')
+    await waitForTotal('Знайдено 4 фігурки')
+
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Сортування' }),
+      'Спочатку дешевші',
+    )
+
+    await waitFor(() => expect(cardNames()).toEqual(['Фрейя', 'Локі', 'Тор', 'Одін']))
+    expect(router.state.location.search).toBe('?pantheon=norse&sort=price-asc')
+  })
+
+  it('keeps the previous cards while new results load', async () => {
+    const { user } = renderRoute('/figurines')
+    await waitForTotal('Знайдено 12 фігурок')
+    server.use(
+      http.get(apiUrl('/figurines'), async ({ request }) => {
+        await delay(100)
+        return HttpResponse.json(queryFigurines(new URL(request.url).searchParams))
+      }),
+    )
+
+    await user.click(screen.getByRole('checkbox', { name: 'Грецький' }))
+
+    const results = screen.getByRole('region', { name: 'Результати' })
+    expect(await screen.findByText('Оновлюємо результати…')).toBeInTheDocument()
+    expect(results).toHaveAttribute('aria-busy', 'true')
+    expect(cardNames()).toHaveLength(12)
+
+    await waitForTotal('Знайдено 5 фігурок')
+    expect(results).toHaveAttribute('aria-busy', 'false')
+    expect(cardNames()).toHaveLength(5)
+  })
+
+  it('keeps the filters usable when a filtered request fails', async () => {
+    const { user } = renderRoute('/figurines')
+    await waitForTotal('Знайдено 12 фігурок')
+    server.use(
+      http.get(apiUrl('/figurines'), () => new HttpResponse(null, { status: 500 }), { once: true }),
+    )
+
+    await user.click(screen.getByRole('checkbox', { name: 'Грецький' }))
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: 'Грецький' })).toBeChecked()
+
+    await user.click(screen.getByRole('button', { name: 'Спробувати ще раз' }))
+    await waitForTotal('Знайдено 5 фігурок')
   })
 })
