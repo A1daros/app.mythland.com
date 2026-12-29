@@ -34,7 +34,7 @@ Do **not** run `git push`, `gh pr create` or any command that changes the reposi
 
 ## Description template
 
-Write the description in English, in this structure. Omit a section only if it truly does not apply (for example, no UI changes means no Screenshots section).
+Write the description in English, in this structure. Omit a section only if it truly does not apply. Add the Screenshots section only when it is needed (see "Screenshots" below).
 
 ```markdown
 ## Summary
@@ -48,10 +48,6 @@ Write the description in English, in this structure. Omit a section only if it t
 ## How to test
 
 1. <steps a reviewer can follow, including commands and URLs/routes to open>
-
-## Screenshots
-
-<only for UI changes: placeholder for the author to add before/after images>
 
 ## Notes
 
@@ -69,6 +65,15 @@ Write the description in English, in this structure. Omit a section only if it t
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 ```
+
+## Screenshots
+
+Leave the Screenshots section out by default. Add it between "How to test" and "Notes" only in one of these cases:
+
+- The page was opened in a browser during this work (a local check). List what was checked: route, screen width, state. If screenshots were saved, give their full paths above the description, outside the code block, so the author can attach them.
+- The reviewer cannot judge the change without an image, for example a redesign that needs a before/after comparison. Say exactly which images to add.
+
+Never write an empty placeholder such as "add screenshots here".
 
 ## Checks
 

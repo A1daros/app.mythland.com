@@ -11,6 +11,7 @@ export {
   InstagramIcon,
   MailIcon,
   SearchMinusIcon,
+  SlidersIcon,
   TikTokIcon,
   TruckIcon,
 } from './icons'

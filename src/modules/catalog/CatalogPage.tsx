@@ -9,10 +9,12 @@ import { Breadcrumbs } from '@/shared/ui/Breadcrumbs'
 import { Container } from '@/shared/ui/Container'
 import { Loader } from '@/shared/ui/Loader'
 import styles from './CatalogPage.module.scss'
+import type { FilterGroup } from './catalogParams'
 import { ActiveFilters } from './components/ActiveFilters'
 import { CatalogToolbar } from './components/CatalogToolbar'
 import { EmptyResult } from './components/EmptyResult'
 import { FilterPanel } from './components/FilterPanel'
+import { FiltersDialog } from './components/FiltersDialog'
 import { LoadError } from './components/LoadError'
 import { LoadMore } from './components/LoadMore'
 import { useCatalogParams } from './hooks/useCatalogParams'
@@ -21,7 +23,8 @@ import { useFocusNewCard } from './hooks/useFocusNewCard'
 const PAGE_SIZE = 9
 
 export const CatalogPage = () => {
-  const { params, query, hasFilters, toggle, setInStock, setSort, reset } = useCatalogParams()
+  const { params, query, filterCount, hasFilters, toggle, setInStock, setSort, reset } =
+    useCatalogParams()
   const {
     data,
     isPending,
@@ -56,6 +59,13 @@ export const CatalogPage = () => {
   }
   const handleReset = () => thenFocusResults(reset)
 
+  const filterFields = {
+    params,
+    facets,
+    onToggle: (group: FilterGroup, value: string) => changeList(() => toggle(group, value)),
+    onInStockChange: (inStock: boolean) => changeList(() => setInStock(inStock)),
+  }
+
   return (
     <>
       <div className={styles.intro}>
@@ -70,14 +80,7 @@ export const CatalogPage = () => {
       </div>
 
       <Container className={styles.content}>
-        <FilterPanel
-          params={params}
-          facets={facets}
-          hasFilters={hasFilters}
-          onToggle={(group, value) => changeList(() => toggle(group, value))}
-          onInStockChange={(inStock) => changeList(() => setInStock(inStock))}
-          onReset={handleReset}
-        />
+        <FilterPanel {...filterFields} hasFilters={hasFilters} onReset={handleReset} />
 
         <section
           ref={resultsRef}
@@ -87,6 +90,14 @@ export const CatalogPage = () => {
           className={styles.results}
         >
           <CatalogToolbar
+            filtersButton={
+              <FiltersDialog
+                {...filterFields}
+                filterCount={filterCount}
+                total={isPlaceholderData ? undefined : data?.total}
+                onReset={() => changeList(reset)}
+              />
+            }
             total={data?.total}
             isUpdating={isPlaceholderData}
             sort={params.sort}

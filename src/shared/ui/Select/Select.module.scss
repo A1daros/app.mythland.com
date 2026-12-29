@@ -46,3 +46,22 @@
   color: var(--color-text-muted);
   pointer-events: none;
 }
+
+.compact {
+  @include below(lg) {
+    .label {
+      @include visually-hidden;
+    }
+
+    .control {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .select {
+      width: 100%;
+      min-height: 48px;
+      text-overflow: ellipsis;
+    }
+  }
+}

@@ -17,6 +17,17 @@ $breakpoints: (
   }
 }
 
+// Only for styles that a wider screen would have to undo; otherwise write mobile-first with `from`.
+@mixin below($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint "#{$name}". Use one of: #{map.keys($breakpoints)}';
+  }
+
+  @media (width < map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
 @mixin visually-hidden {
   position: absolute;
   width: 1px;
