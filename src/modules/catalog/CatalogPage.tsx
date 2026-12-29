@@ -6,16 +6,17 @@ import {
   useInfiniteFigurines,
 } from '@/features/catalog'
 import { Breadcrumbs } from '@/shared/ui/Breadcrumbs'
+import { Button } from '@/shared/ui/Button'
 import { Container } from '@/shared/ui/Container'
+import { EmptyState } from '@/shared/ui/EmptyState'
 import { Loader } from '@/shared/ui/Loader'
+import { LoadError } from '@/shared/ui/LoadError'
 import styles from './CatalogPage.module.scss'
 import type { FilterGroup } from './catalogParams'
 import { ActiveFilters } from './components/ActiveFilters'
 import { CatalogToolbar } from './components/CatalogToolbar'
-import { EmptyResult } from './components/EmptyResult'
 import { FilterPanel } from './components/FilterPanel'
 import { FiltersDialog } from './components/FiltersDialog'
-import { LoadError } from './components/LoadError'
 import { LoadMore } from './components/LoadMore'
 import { useCatalogParams } from './hooks/useCatalogParams'
 import { useFocusNewCard } from './hooks/useFocusNewCard'
@@ -116,12 +117,27 @@ export const CatalogPage = () => {
 
           {isPending && <Loader label="Завантажуємо фігурки…" showLabel />}
 
-          {isError && !data && <LoadError onRetry={() => refetch()} />}
+          {isError && !data && (
+            <LoadError
+              title="Не вдалося завантажити фігурки."
+              text="Перевірте з’єднання й спробуйте ще раз. Вибрані фільтри збережуться."
+              onRetry={() => refetch()}
+            />
+          )}
 
           {data && (
             <div ref={listRef} className={clsx(styles.list, isPlaceholderData && styles.stale)}>
               {data.items.length > 0 && <FigurineGrid figurines={data.items} />}
-              {data.items.length === 0 && hasFilters && <EmptyResult onReset={handleReset} />}
+              {data.items.length === 0 && hasFilters && (
+                <EmptyState
+                  title="За цими фільтрами нічого немає"
+                  text="Спробуйте прибрати частину фільтрів або подивіться всі фігурки."
+                >
+                  <Button variant="secondary" onClick={handleReset}>
+                    Скинути фільтри
+                  </Button>
+                </EmptyState>
+              )}
               {data.items.length === 0 && !hasFilters && <p>Фігурок поки немає.</p>}
             </div>
           )}

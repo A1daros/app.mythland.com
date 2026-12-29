@@ -46,3 +46,8 @@ export const useCartCount = () =>
 
 export const useIsInCart = (figurineId: string) =>
   useCartStore((state) => state.items.some((item) => item.figurineId === figurineId))
+
+export const useIsVariantInCart = (figurineId: string, variantId: string) =>
+  useCartStore((state) =>
+    state.items.some((item) => item.figurineId === figurineId && item.variantId === variantId),
+  )

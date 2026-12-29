@@ -1,19 +1,15 @@
 import clsx from 'clsx'
 import { Link } from 'react-router'
 import { useCartStore, useIsInCart } from '@/features/cart'
-import { useFavoritesStore, useIsFavorite } from '@/features/favorites'
+import { FavoriteButton } from '@/features/favorites'
 import { getCharacterTypeName, getPantheonRegion } from '@/features/lore'
 import { formatPrice } from '@/shared/lib'
 import { Button } from '@/shared/ui/Button'
-import { CartIcon, HeartFilledIcon, HeartIcon } from '@/shared/ui/icons'
+import { CartIcon } from '@/shared/ui/icons'
 import { PhotoPlaceholder } from '@/shared/ui/PhotoPlaceholder'
-import type { Availability, FigurineSummary, HeightRange } from '../../schemas'
+import type { FigurineSummary, HeightRange } from '../../schemas'
+import { availabilityNames } from '../../availability'
 import styles from './FigurineCard.module.scss'
-
-const availabilityNames: Record<Availability, string> = {
-  in_stock: 'В наявності',
-  made_to_order: 'Під замовлення',
-}
 
 const formatHeight = ({ from, to }: HeightRange) =>
   from === to ? `${from} см` : `${from}–${to} см`
@@ -23,8 +19,6 @@ type FigurineCardProps = {
 }
 
 export const FigurineCard = ({ figurine }: FigurineCardProps) => {
-  const isFavorite = useIsFavorite(figurine.id)
-  const toggleFavorite = useFavoritesStore((state) => state.toggle)
   const addToCart = useCartStore((state) => state.add)
   const removeFromCart = useCartStore((state) => state.removeFigurine)
   const isInCart = useIsInCart(figurine.id)
@@ -88,19 +82,7 @@ export const FigurineCard = ({ figurine }: FigurineCardProps) => {
           <CartIcon size={18} />
           {isInCart ? 'У кошику' : 'У кошик'}
         </Button>
-        <button
-          type="button"
-          className={styles.favorite}
-          aria-pressed={isFavorite}
-          aria-label={
-            isFavorite
-              ? `Прибрати «${figurine.name}» з улюбленого`
-              : `Додати «${figurine.name}» в улюблене`
-          }
-          onClick={() => toggleFavorite(figurine.id)}
-        >
-          {isFavorite ? <HeartFilledIcon /> : <HeartIcon />}
-        </button>
+        <FavoriteButton figurineId={figurine.id} name={figurine.name} className={styles.favorite} />
       </div>
     </article>
   )

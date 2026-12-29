@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, Ref } from 'react'
 import { Link, type LinkProps } from 'react-router'
 import { buttonClassName, type ButtonStyleProps } from './buttonClassName'
 
@@ -8,7 +8,7 @@ export const Button = ({ variant, size, className, type = 'button', ...props }: 
   <button type={type} className={buttonClassName({ variant, size, className })} {...props} />
 )
 
-type ButtonLinkProps = ButtonStyleProps & LinkProps
+type ButtonLinkProps = ButtonStyleProps & LinkProps & { ref?: Ref<HTMLAnchorElement> }
 
 export const ButtonLink = ({ variant, size, className, ...props }: ButtonLinkProps) => (
   <Link className={buttonClassName({ variant, size, className })} {...props} />

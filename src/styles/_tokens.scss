@@ -76,6 +76,7 @@
   --font-size-2xl: 24px;
   --font-size-logo: 28px;
   --font-size-3xl: 30px;
+  --font-size-price: 32px;
   --font-size-4xl: 44px;
   --font-size-page-title: 52px;
   --font-size-5xl: 64px;
@@ -122,6 +123,8 @@
   --shadow-md: 0 4px 12px rgb(0 0 0 / 12%);
   --shadow-card-hover: 0 12px 20px rgb(20 22 27 / 18%);
   --shadow-button-hover: 0 6px 18px var(--color-accent-glow);
+  --shadow-selected: inset 0 0 0 1px var(--color-accent);
+  --shadow-selected-outer: 0 0 0 1px var(--color-accent);
   --shadow-focus-ring: 0 0 0 3px var(--color-accent-ring);
   --z-raised: 2;
   --z-dropdown: 100;
@@ -131,6 +134,7 @@
   --z-toast: 500;
   --container-max-width: 1200px;
   --header-height: 80px;
+  --buy-bar-height: 86px;
   --focus-ring-width: 2px;
   --opacity-stale: 0.5;
   --transition-fast: 200ms ease-out;

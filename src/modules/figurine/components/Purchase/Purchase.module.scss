@@ -1,0 +1,147 @@
+@use '@/styles/mixins' as *;
+
+.purchase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.amount {
+  font-size: var(--font-size-price);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+}
+
+.oldAmount {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-subtle);
+}
+
+.availability {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--font-size-control);
+  color: var(--color-text-muted);
+
+  &::before {
+    width: 8px;
+    height: 8px;
+    content: '';
+    background-color: var(--color-text-subtle);
+    border-radius: var(--radius-full);
+  }
+
+  &[data-in-stock='true']::before {
+    background-color: var(--color-success);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+
+  // Without the fixed bar only the favorite button is left here, and it moves onto the photo.
+  @include below(md) {
+    display: contents;
+  }
+}
+
+.buyBar {
+  display: flex;
+  flex: 1;
+  gap: var(--space-3);
+  align-items: center;
+
+  @include below(md) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: var(--z-sticky);
+    padding: var(--space-3) var(--space-4) var(--space-5);
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+// Room for the fixed bar, so it does not cover the end of the footer.
+body:has(.buyBar) {
+  @include below(md) {
+    padding-bottom: var(--buy-bar-height);
+  }
+}
+
+.barPrice {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  line-height: var(--line-height-snug);
+
+  @include from(md) {
+    display: none;
+  }
+}
+
+.barAmount {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.barOldAmount {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.buy {
+  flex: 1;
+  min-width: 0;
+
+  @include below(md) {
+    padding: 0 var(--space-3);
+  }
+}
+
+// Positioned against the product block in FigurinePage, whose top right corner is the photo.
+.favorite {
+  @include below(md) {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+  }
+}
+
+.terms {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) 0 0;
+  font-size: var(--font-size-control);
+  color: var(--color-text-muted);
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.term {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.termIcon {
+  flex-shrink: 0;
+}

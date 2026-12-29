@@ -10,7 +10,7 @@ describe('routes', () => {
   it.each([
     ['/', HOME_HEADING],
     ['/figurines', 'Каталог фігурок'],
-    ['/figurines/zeus-thunderer', 'Фігурка: zeus-thunderer'],
+    ['/figurines/zeus-thunderer', 'Зевс Громовержець'],
     ['/lore', 'Міфологія'],
     ['/lore/greek', 'Пантеон: greek'],
     ['/lore/greek/zeus', 'Персонаж: zeus'],

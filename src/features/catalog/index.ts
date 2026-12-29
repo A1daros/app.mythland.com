@@ -1,3 +1,4 @@
+export { availabilityNames } from './availability'
 export { FigurineCard } from './components/FigurineCard'
 export { FigurineGrid } from './components/FigurineGrid'
 export { useFigurine } from './hooks/useFigurine'

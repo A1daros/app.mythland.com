@@ -143,34 +143,4 @@
 .favorite {
   position: relative;
   z-index: var(--z-raised);
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  color: var(--color-text);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-  transition:
-    color var(--transition-fast),
-    border-color var(--transition-fast),
-    transform var(--transition-fast);
-
-  @include hover {
-    border-color: var(--color-text);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    &:active {
-      transform: scale(0.92);
-    }
-  }
-
-  &[aria-pressed='true'] {
-    color: var(--color-danger);
-    border-color: var(--color-danger-soft);
-  }
 }
