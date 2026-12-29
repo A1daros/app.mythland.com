@@ -9,6 +9,7 @@ export const catalogKeys = {
   figurineInfiniteLists: () => [...catalogKeys.figurines(), 'infinite'] as const,
   figurineInfiniteList: (query: FigurineQuery) =>
     [...catalogKeys.figurineInfiniteLists(), query] as const,
+  figurine: (slug: string) => [...catalogKeys.all, 'figurine', slug] as const,
 }
 
 export const useFigurines = (query: FigurineQuery = {}) =>

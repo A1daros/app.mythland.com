@@ -14,6 +14,8 @@ export const heightRangeSchema = z.object({
   to: z.number().positive(),
 })
 
+const imageSchema = z.object({ url: z.string(), alt: z.string() })
+
 export const figurineSummarySchema = z.object({
   id: z.string(),
   slug: z.string(),
@@ -23,8 +25,56 @@ export const figurineSummarySchema = z.object({
   priceFrom: priceSchema,
   heightCm: heightRangeSchema,
   availability: availabilitySchema,
-  image: z.object({ url: z.string(), alt: z.string() }),
+  image: imageSchema,
 })
+
+// What the buyer chooses (height, finish, …). The list comes from the API, so a new option such as
+// material needs no schema change.
+export const figurineOptionSchema = z.object({
+  name: z.string(),
+  label: z.string(),
+  values: z.array(z.object({ value: z.string(), label: z.string() })).min(1),
+})
+
+// options: one value per figurine option, { height: '15', finish: 'painted' }.
+export const figurineVariantSchema = z.object({
+  id: z.string(),
+  options: z.record(z.string(), z.string()),
+  price: priceSchema,
+  availability: availabilitySchema,
+})
+
+export const figurineCharacterSchema = z.object({
+  slug: z.string(),
+  name: z.string(),
+  title: z.string(),
+  summary: z.string(),
+})
+
+export const figurineDetailsSchema = z
+  .object({
+    id: z.string(),
+    slug: z.string(),
+    name: z.string(),
+    pantheon: z.string(),
+    characterType: z.string(),
+    tagline: z.string(),
+    description: z.array(z.string()),
+    images: z.array(imageSchema).min(1),
+    options: z.array(figurineOptionSchema),
+    // Combinations that are not sold are simply missing.
+    variants: z.array(figurineVariantSchema).min(1),
+    character: figurineCharacterSchema,
+  })
+  .refine(
+    ({ options, variants }) =>
+      variants.every((variant) =>
+        options.every(({ name, values }) =>
+          values.some(({ value }) => value === variant.options[name]),
+        ),
+      ),
+    { path: ['variants'], error: 'Every variant needs a known value for each option' },
+  )
 
 export const figurineSortSchema = z.enum(['new', 'price-asc', 'price-desc'])
 
@@ -64,6 +114,10 @@ export type Price = z.infer<typeof priceSchema>
 export type Availability = z.infer<typeof availabilitySchema>
 export type HeightRange = z.infer<typeof heightRangeSchema>
 export type FigurineSummary = z.infer<typeof figurineSummarySchema>
+export type FigurineOption = z.infer<typeof figurineOptionSchema>
+export type FigurineVariant = z.infer<typeof figurineVariantSchema>
+export type FigurineCharacter = z.infer<typeof figurineCharacterSchema>
+export type FigurineDetails = z.infer<typeof figurineDetailsSchema>
 export type FigurineSort = z.infer<typeof figurineSortSchema>
 export type FigurineQuery = z.infer<typeof figurineQuerySchema>
 export type FacetOption = z.infer<typeof facetOptionSchema>

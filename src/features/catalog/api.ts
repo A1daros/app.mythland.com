@@ -1,5 +1,5 @@
 import { apiRequest } from '@/shared/api'
-import { figurineListSchema, type FigurineQuery } from './schemas'
+import { figurineDetailsSchema, figurineListSchema, type FigurineQuery } from './schemas'
 
 // A filter with several values repeats its key (?pantheon=greek&pantheon=norse).
 const toSearchParams = ({ pantheon, type, size, inStock, sort, page, limit }: FigurineQuery) => {
@@ -18,3 +18,6 @@ export const getFigurines = (query: FigurineQuery = {}) => {
   const search = toSearchParams(query).toString()
   return apiRequest(search ? `/figurines?${search}` : '/figurines', figurineListSchema)
 }
+
+export const getFigurine = (slug: string) =>
+  apiRequest(`/figurines/${encodeURIComponent(slug)}`, figurineDetailsSchema)
