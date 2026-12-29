@@ -95,3 +95,15 @@ export const TruckIcon = (props: IconProps) => (
     <circle cx="17" cy="18" r="2" />
   </StrokeIcon>
 )
+
+export const ChevronDownIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="m6 9 6 6 6-6" />
+  </StrokeIcon>
+)
+
+export const CloseIcon = (props: IconProps) => (
+  <StrokeIcon strokeWidth={2} {...props}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </StrokeIcon>
+)

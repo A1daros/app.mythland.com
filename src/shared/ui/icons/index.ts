@@ -1,5 +1,7 @@
 export {
   CartIcon,
+  ChevronDownIcon,
+  CloseIcon,
   CubeIcon,
   GridIcon,
   HeartFilledIcon,

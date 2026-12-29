@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import styles from './Button.module.scss'
 
-export type ButtonVariant = 'primary' | 'secondary'
+export type ButtonVariant = 'primary' | 'secondary' | 'text'
 export type ButtonSize = 'md' | 'lg'
 
 export type ButtonStyleProps = {

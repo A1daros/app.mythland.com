@@ -1,0 +1,33 @@
+@use '@/styles/mixins' as *;
+
+.chip {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-chip-end) 0 var(--space-control-x);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+
+  @include hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  &:active {
+    background-color: var(--color-surface-pressed);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(1px);
+    }
+  }
+}
