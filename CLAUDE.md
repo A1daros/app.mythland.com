@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-MythLand is an online store for 3D-printed figurines of ancient gods and heroes. It also has a built-in guide to their lore and mythology. Right now it is an early Vite + React 19 + TypeScript single-page app scaffold. Routing, the API layer (TanStack Query + Zod), MSW mocks, the layout (header, footer) and the home page are built. The catalog lists mocked figurines with filters, sorting, active filter chips and a "load more" button; favorites and cart work as client state (Zustand) without pages of their own yet; other pages are placeholders. There is no backend yet.
+MythLand is an online store for 3D-printed figurines of ancient gods and heroes. It also has a built-in guide to their lore and mythology. Right now it is an early Vite + React 19 + TypeScript single-page app scaffold. Routing, the API layer (TanStack Query + Zod), MSW mocks, the layout (header, footer) and the home page are built. The catalog lists mocked figurines with filters, sorting, active filter chips and a "load more" button (below `lg` the filters open in a full-screen dialog); favorites and cart work as client state (Zustand) without pages of their own yet; other pages are placeholders. There is no backend yet.
 
 ### Planned architecture
 
@@ -232,7 +232,7 @@ Planned:
 - Each component's styles live in a `Component.module.scss` file next to `Component.tsx`. Class names are camelCase (`styles.productCard`). Use `clsx` to combine conditional classes.
 - Global styles live in `src/styles/`:
   - `_tokens.scss`: design tokens as CSS custom properties on `:root` (colors, typography, spacing, radii, shadows, z-index, layout, motion). Keep it plain CSS: block comments only, no `//` comments and no Sass features, because Stylelint parses it as CSS to check `var(--…)` names.
-  - `_mixins.scss`: shared mixins: `from($breakpoint)` for mobile-first media queries (`sm` 480, `md` 768, `lg` 1024, `xl` 1280) and `visually-hidden`. Breakpoint values are SCSS variables here, not CSS custom properties, because `var()` does not work inside media queries. This is the only exception to the tokens-as-CSS-variables rule.
+  - `_mixins.scss`: shared mixins: `from($breakpoint)` for mobile-first media queries (`sm` 480, `md` 768, `lg` 1024, `xl` 1280), `below($breakpoint)` for the rare styles a wider screen would have to undo, and `visually-hidden`. Breakpoint values are SCSS variables here, not CSS custom properties, because `var()` does not work inside media queries. This is the only exception to the tokens-as-CSS-variables rule.
   - `global.scss`: reset (`html`/`body`, `box-sizing` set on `html` and inherited, margins removed from headings, `p`, `ul`, `ol`, `dl` and `dd`; when a page starts using another element with a browser margin, such as `figure`, add it to that reset), base typography and the visible `:focus-visible` outline. It loads the tokens. `src/main.tsx` imports it; it is the only global stylesheet.
 - Component styles never load `_tokens.scss` (tokens are global CSS variables already). To use mixins, start the file with `@use '@/styles/mixins' as *;` and write `@include from(md) { … }`.
 - Load Sass files only with `@use` / `@forward`. Never use `@import`; it is deprecated.
@@ -256,7 +256,7 @@ Planned:
   - Header navigation: hover changes only the color; the gold bar on the header's bottom border (as wide as the text) appears on `:active` and on the current page (`aria-current="page"` from `NavLink`). Footer links: hover changes the color, underline only on `:active`.
   - Primary hover is a more saturated accent (`--color-accent-hover`) with `--shadow-button-hover`; text stays white.
 - Every photo is a link to the material it shows. Cards are clickable as a whole: the title link is stretched over the card with `::after`, and other controls in the card (favorite, add to cart) are separate buttons raised above it with `z-index: var(--z-raised)` (a button inside a link is invalid HTML).
-- For complex interactive components (modals, dropdowns, carousels, tooltips), you may use headless, unstyled libraries such as Radix UI or React Aria, and style them with SCSS Modules.
+- For complex interactive components (modals, dropdowns, carousels, tooltips), use headless, unstyled Radix UI primitives and style them with SCSS Modules. Dialogs use `@radix-ui/react-dialog` (see `FiltersDialog`).
 
 ## Placeholders
 

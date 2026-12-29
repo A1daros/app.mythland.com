@@ -17,7 +17,9 @@ export const useCatalogParams = () => {
   const params = useMemo(() => parseCatalogParams(new URLSearchParams(search)), [search])
   const query = useMemo(() => toQuery(params), [params])
 
-  const hasFilters = params.inStock || filterGroups.some((group) => params[group].length > 0)
+  const filterCount =
+    filterGroups.reduce((sum, group) => sum + params[group].length, 0) + (params.inStock ? 1 : 0)
+  const hasFilters = filterCount > 0
 
   const update = useCallback(
     (change: (next: URLSearchParams) => void) =>
@@ -66,5 +68,5 @@ export const useCatalogParams = () => {
     [update],
   )
 
-  return { params, query, hasFilters, toggle, setInStock, setSort, reset }
+  return { params, query, filterCount, hasFilters, toggle, setInStock, setSort, reset }
 }

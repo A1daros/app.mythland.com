@@ -5,15 +5,24 @@ import styles from './Select.module.scss'
 
 type SelectProps = ComponentPropsWithoutRef<'select'> & {
   label: string
+  /** Below lg: hides the label visually and stretches the control. */
+  compact?: boolean
 }
 
 // A native select keeps the platform picker on phones and full keyboard support for free.
-export const Select = ({ label, className, id, children, ...props }: SelectProps) => {
+export const Select = ({
+  label,
+  compact = false,
+  className,
+  id,
+  children,
+  ...props
+}: SelectProps) => {
   const generatedId = useId()
   const selectId = id ?? generatedId
 
   return (
-    <div className={clsx(styles.field, className)}>
+    <div className={clsx(styles.field, compact && styles.compact, className)}>
       <label htmlFor={selectId} className={styles.label}>
         {label}
       </label>
