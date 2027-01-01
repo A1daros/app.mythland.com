@@ -13,6 +13,7 @@ import { Gallery } from './components/Gallery'
 import { Purchase } from './components/Purchase'
 import { RelatedFigurines } from './components/RelatedFigurines'
 import { Specs } from './components/Specs'
+import { WhoIsThis } from './components/WhoIsThis'
 import styles from './FigurinePage.module.scss'
 
 const Figurine = ({ figurine }: { figurine: FigurineDetails }) => {
@@ -48,6 +49,9 @@ const Figurine = ({ figurine }: { figurine: FigurineDetails }) => {
             />
           </div>
         </div>
+      </PageContent>
+      <WhoIsThis character={figurine.character} pantheon={figurine.pantheon} />
+      <PageContent className={styles.details}>
         <Specs figurine={figurine} variant={variant} />
       </PageContent>
       <RelatedFigurines figurine={figurine} />

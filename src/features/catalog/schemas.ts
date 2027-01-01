@@ -47,6 +47,8 @@ export const figurineVariantSchema = z.object({
 export const figurineCharacterSchema = z.object({
   slug: z.string(),
   name: z.string(),
+  // "Читати історію Зевса": Ukrainian case forms cannot be derived from the name reliably.
+  nameGenitive: z.string(),
   title: z.string(),
   summary: z.string(),
 })

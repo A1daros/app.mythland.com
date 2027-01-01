@@ -1,0 +1,12 @@
+.symbol {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 5;
+}
+
+.solid {
+  fill: var(--color-accent);
+  stroke: none;
+}

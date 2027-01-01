@@ -9,6 +9,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'zeus',
       name: 'Зевс',
+      nameGenitive: 'Зевса',
       title: 'Зевс, цар богів',
       summary:
         'Зевс скинув батька Кроноса й поділив світ із братами: собі взяв небо, Посейдону — море, Аїду — підземне царство. Блискавку для нього викували кіклопи, яких він звільнив із Тартару.',
@@ -19,6 +20,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'athena',
       name: 'Афіна',
+      nameGenitive: 'Афіни',
       title: 'Афіна, богиня мудрості',
       summary:
         'Афіна з’явилася на світ із голови Зевса в повному обладунку. Вона подарувала людям оливу й перемогла Посейдона в суперечці за Аттику, а місто назвали її ім’ям.',
@@ -29,6 +31,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'odin',
       name: 'Одін',
+      nameGenitive: 'Одіна',
       title: 'Одін, Всебатько',
       summary:
         'Одін віддав око за ковток із джерела мудрості Міміра й дев’ять ночей висів на Іґдрасілі, щоб пізнати руни. Його ворони Гуґін і Мунін щодня облітають світ і приносять йому новини.',
@@ -39,6 +42,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'anubis',
       name: 'Анубіс',
+      nameGenitive: 'Анубіса',
       title: 'Анубіс, охоронець померлих',
       summary:
         'Анубіс опікувався бальзамуванням і проводив душі на суд Осіріса. Там серце померлого клали на терези навпроти пера богині Маат.',
@@ -49,6 +53,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'thor',
       name: 'Тор',
+      nameGenitive: 'Тора',
       title: 'Тор, бог грому',
       summary:
         'Тор, син Одіна, захищає богів і людей від велетнів. Його молот Мйольнір викували ґноми, і після кидка він завжди повертається до руки власника.',
@@ -59,6 +64,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'heracles',
       name: 'Геракл',
+      nameGenitive: 'Геракла',
       title: 'Геракл, син Зевса',
       summary:
         'Геракл виконав дванадцять подвигів на службі в царя Еврістея. Першим він здолав Немейського лева, чию шкуру не брала жодна зброя, і відтоді носив її як обладунок.',
@@ -69,6 +75,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'isis',
       name: 'Ісіда',
+      nameGenitive: 'Ісіди',
       title: 'Ісіда, володарка чарів',
       summary:
         'Ісіда зібрала тіло вбитого чоловіка Осіріса й повернула його до життя. Сина Гора вона сховала в болотах дельти Нілу, доки він не виріс і не став до боротьби за трон.',
@@ -79,6 +86,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'perseus',
       name: 'Персей',
+      nameGenitive: 'Персея',
       title: 'Персей, переможець Медузи',
       summary:
         'Персей відтяв голову Медузі, дивлячись лише на її відображення в щиті, щоб не скам’яніти. Дорогою додому він урятував від морського чудовиська Андромеду.',
@@ -89,6 +97,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'freya',
       name: 'Фрейя',
+      nameGenitive: 'Фрейї',
       title: 'Фрейя, богиня кохання',
       summary:
         'Фрейя їздить у колісниці, запряженій котами, і має плащ із соколиного пір’я. Половину воїнів, полеглих у бою, вона забирає до своїх чертогів, решта йде до Одіна.',
@@ -99,6 +108,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'poseidon',
       name: 'Посейдон',
+      nameGenitive: 'Посейдона',
       title: 'Посейдон, володар морів',
       summary:
         'Посейдон отримав море, коли брати ділили світ. Ударом тризуба він здіймав бурі й землетруси, а Одіссея роками не пускав додому за осліпленого сина-кіклопа.',
@@ -109,6 +119,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'ra',
       name: 'Ра',
+      nameGenitive: 'Ра',
       title: 'Ра, бог сонця',
       summary:
         'Удень Ра пливе небом у сонячній барці, а вночі — підземним світом. Там його щоночі намагається зупинити змій Апоп, і кожен світанок означає перемогу Ра.',
@@ -119,6 +130,7 @@ export const figurineTexts: Record<string, FigurineTexts> = {
     character: {
       slug: 'loki',
       name: 'Локі',
+      nameGenitive: 'Локі',
       title: 'Локі, бог хитрощів',
       summary:
         'Локі то рятує богів, то накликає на них біду. Він батько вовка Фенріра й світового змія, а під час Раґнароку стане на бік ворогів Асгарда.',
