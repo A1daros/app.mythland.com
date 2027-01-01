@@ -36,6 +36,8 @@ export const FavoritesPage = () => {
   const figurines = ids.flatMap((id) => data?.items.find((item) => item.id === id) ?? [])
   const unsoldCount = data ? findUnsold(requestedIds, data).length : 0
   const isEmpty = ids.length === 0
+  // A refetch can show that the removed figurine is not sold anymore: then there is nothing to put back.
+  const canUndo = data?.items.some(({ id }) => id === removed?.id)
 
   useEffect(() => {
     if (!data) return
@@ -76,7 +78,11 @@ export const FavoritesPage = () => {
       </div>
 
       <UndoNotice
-        removed={removed && { id: removed.id, text: `«${removed.name}» прибрано з улюбленого.` }}
+        removed={
+          canUndo && removed
+            ? { id: removed.id, text: `«${removed.name}» прибрано з улюбленого.` }
+            : null
+        }
         onUndo={handleUndo}
       />
       <div role="status" className={styles.unsold}>

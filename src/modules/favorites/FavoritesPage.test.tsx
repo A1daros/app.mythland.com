@@ -73,6 +73,25 @@ describe('FavoritesPage', () => {
     expect(screen.queryByRole('button', { name: 'Повернути' })).not.toBeInTheDocument()
   })
 
+  it('takes the undo away when the removed figurine is no longer sold', async () => {
+    const { user, queryClient } = renderFavorites(['fig-1'])
+    await findCard('Зевс Громовержець')
+    await user.click(screen.getByRole('button', { name: /з улюбленого$/ }))
+    expect(screen.getByRole('button', { name: 'Повернути' })).toBeInTheDocument()
+
+    server.use(
+      http.get(apiUrl('/figurines'), () =>
+        HttpResponse.json({ ...queryFigurines(new URLSearchParams()), items: [], total: 0 }),
+      ),
+    )
+    await queryClient.invalidateQueries()
+
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Повернути' })).not.toBeInTheDocument(),
+    )
+    expect(screen.getByRole('heading', { name: 'Тут поки порожньо' })).toBeInTheDocument()
+  })
+
   it('keeps every favorite when the API returns only a part of them', async () => {
     server.use(
       http.get(apiUrl('/figurines'), ({ request }) => {
