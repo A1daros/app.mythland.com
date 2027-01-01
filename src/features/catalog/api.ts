@@ -2,8 +2,18 @@ import { apiRequest } from '@/shared/api'
 import { figurineDetailsSchema, figurineListSchema, type FigurineQuery } from './schemas'
 
 // A filter with several values repeats its key (?pantheon=greek&pantheon=norse).
-const toSearchParams = ({ pantheon, type, size, inStock, sort, page, limit }: FigurineQuery) => {
+const toSearchParams = ({
+  id,
+  pantheon,
+  type,
+  size,
+  inStock,
+  sort,
+  page,
+  limit,
+}: FigurineQuery) => {
   const params = new URLSearchParams()
+  id?.forEach((value) => params.append('id', value))
   pantheon?.forEach((value) => params.append('pantheon', value))
   type?.forEach((value) => params.append('type', value))
   size?.forEach((value) => params.append('size', value))

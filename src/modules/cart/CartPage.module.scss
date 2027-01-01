@@ -17,18 +17,6 @@
   }
 }
 
-// Sticky, so the undo stays in view when an item far down the list is removed.
-.status {
-  position: sticky;
-  top: var(--space-4);
-  z-index: var(--z-sticky);
-
-  // The live region must always be in the DOM; out of the flow it takes no gap while empty.
-  &:empty {
-    position: absolute;
-  }
-}
-
 .content {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

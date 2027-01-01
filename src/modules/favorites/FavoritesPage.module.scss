@@ -1,0 +1,37 @@
+@use '@/styles/mixins' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-14);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.title {
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-title);
+
+  @include from(md) {
+    font-size: var(--font-size-page-title);
+  }
+}
+
+.lead {
+  color: var(--color-text-muted);
+}
+
+.count {
+  color: var(--color-text);
+}
+
+// The live region must always be in the DOM; out of the flow it takes no gap while empty.
+.unsold:empty {
+  position: absolute;
+}

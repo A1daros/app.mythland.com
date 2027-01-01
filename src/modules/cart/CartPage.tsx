@@ -7,10 +7,10 @@ import { CartIcon } from '@/shared/ui/icons'
 import { Loader } from '@/shared/ui/Loader'
 import { LoadError } from '@/shared/ui/LoadError'
 import { PageContent } from '@/shared/ui/PageContent'
+import { UndoNotice } from '@/shared/ui/UndoNotice'
 import styles from './CartPage.module.scss'
 import { CartItemRow } from './components/CartItemRow'
 import { CartSummary } from './components/CartSummary'
-import { RemovedNotice } from './components/RemovedNotice'
 
 type Removed = { item: CartItem; index: number; name: string }
 
@@ -46,11 +46,12 @@ export const CartPage = () => {
         Кошик
       </h1>
 
-      <div role="status" className={styles.status}>
-        {removed && (
-          <RemovedNotice key={itemKey(removed.item)} name={removed.name} onUndo={handleUndo} />
-        )}
-      </div>
+      <UndoNotice
+        removed={
+          removed && { id: itemKey(removed.item), text: `«${removed.name}» прибрано з кошика.` }
+        }
+        onUndo={handleUndo}
+      />
 
       {isEmpty && (
         <EmptyState

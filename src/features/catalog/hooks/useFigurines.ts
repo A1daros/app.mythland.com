@@ -12,8 +12,9 @@ export const catalogKeys = {
   figurine: (slug: string) => [...catalogKeys.all, 'figurine', slug] as const,
 }
 
-export const useFigurines = (query: FigurineQuery = {}) =>
+export const useFigurines = (query: FigurineQuery = {}, { enabled = true } = {}) =>
   useQuery({
     queryKey: catalogKeys.figurineList(query),
     queryFn: () => getFigurines(query),
+    enabled,
   })
