@@ -8,13 +8,17 @@
   padding-bottom: var(--space-13);
 }
 
+.details {
+  padding-top: var(--space-13);
+  padding-bottom: var(--space-13);
+}
+
 .product {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6) var(--space-11);
   align-items: start;
-  margin-bottom: var(--space-10);
 
   @include from(lg) {
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);

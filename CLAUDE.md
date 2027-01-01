@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-MythLand is an online store for 3D-printed figurines of ancient gods and heroes. It also has a built-in guide to their lore and mythology. Right now it is an early Vite + React 19 + TypeScript single-page app scaffold. Routing, the API layer (TanStack Query + Zod), MSW mocks, the layout (header, footer) and the home page are built. The catalog lists mocked figurines with filters, sorting, active filter chips and a "load more" button (below `lg` the filters open in a full-screen dialog); the figurine page has a gallery, variant selection, specs and related figurines (its "Who is this?" block is not built yet); favorites and cart work as client state (Zustand) without pages of their own yet; other pages are placeholders. There is no backend yet.
+MythLand is an online store for 3D-printed figurines of ancient gods and heroes. It also has a built-in guide to their lore and mythology. Right now it is an early Vite + React 19 + TypeScript single-page app scaffold. Routing, the API layer (TanStack Query + Zod), MSW mocks, the layout (header, footer) and the home page are built. The catalog lists mocked figurines with filters, sorting, active filter chips and a "load more" button (below `lg` the filters open in a full-screen dialog); the figurine page has a gallery, variant selection, a "Who is this?" block linking to the character, specs and related figurines; favorites and cart work as client state (Zustand) without pages of their own yet; other pages are placeholders. There is no backend yet.
 
 ### Planned architecture
 

@@ -86,6 +86,23 @@ describe('FigurinePage', () => {
     expect(thumbs[0]).toHaveAttribute('aria-pressed', 'false')
   })
 
+  it('tells who the character is and links to their story', async () => {
+    const { user, router } = await renderZeus()
+    const who = within(screen.getByRole('region', { name: 'Зевс, цар богів' }))
+    expect(who.getByText(/скинув батька Кроноса/)).toBeInTheDocument()
+    expect(who.getByRole('link', { name: 'Ілюстрація до історії Зевса' })).toHaveAttribute(
+      'href',
+      '/lore/greek/zeus',
+    )
+
+    await user.click(who.getByRole('link', { name: 'Читати історію Зевса' }))
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Персонаж: zeus' }),
+    ).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/lore/greek/zeus')
+  })
+
   it('opens a related figurine with its own variant', async () => {
     const { user, router } = await renderZeus()
     await user.click(radio('30 см'))
