@@ -77,7 +77,11 @@ export const FigurineCard = ({ figurine }: FigurineCardProps) => {
           aria-label={
             isInCart ? `Прибрати «${figurine.name}» з кошика` : `Додати «${figurine.name}» у кошик`
           }
-          onClick={() => (isInCart ? removeFromCart(figurine.id) : addToCart(figurine.id))}
+          onClick={() =>
+            isInCart
+              ? removeFromCart(figurine.id)
+              : addToCart(figurine.id, figurine.defaultVariantId)
+          }
         >
           <CartIcon size={18} />
           {isInCart ? 'У кошику' : 'У кошик'}

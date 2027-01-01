@@ -6,13 +6,13 @@ describe('cart store', () => {
   it('adds a new item with quantity 1 and increments it on repeat', () => {
     const { add } = useCartStore.getState()
 
-    add('fig-1')
-    add('fig-1')
-    add('fig-2')
+    add('fig-1', 'small')
+    add('fig-1', 'small')
+    add('fig-2', 'small')
 
     expect(useCartStore.getState().items).toEqual([
-      { figurineId: 'fig-1', variantId: null, quantity: 2 },
-      { figurineId: 'fig-2', variantId: null, quantity: 1 },
+      { figurineId: 'fig-1', variantId: 'small', quantity: 2 },
+      { figurineId: 'fig-2', variantId: 'small', quantity: 1 },
     ])
   })
 
@@ -26,7 +26,7 @@ describe('cart store', () => {
   })
 
   it('stores only identifiers and quantities, never prices', () => {
-    useCartStore.getState().add('fig-1')
+    useCartStore.getState().add('fig-1', 'small')
 
     expect(Object.keys(useCartStore.getState().items[0]).sort()).toEqual([
       'figurineId',
@@ -39,12 +39,12 @@ describe('cart store', () => {
     const { add, removeFigurine } = useCartStore.getState()
     add('fig-1', 'small')
     add('fig-1', 'large')
-    add('fig-2')
+    add('fig-2', 'small')
 
     removeFigurine('fig-1')
 
     expect(useCartStore.getState().items).toEqual([
-      { figurineId: 'fig-2', variantId: null, quantity: 1 },
+      { figurineId: 'fig-2', variantId: 'small', quantity: 1 },
     ])
   })
 
@@ -55,5 +55,20 @@ describe('cart store', () => {
     act(() => useCartStore.getState().add('fig-1', 'large'))
 
     expect(result.current).toBe(true)
+  })
+
+  it('drops items without a variant from a cart saved by an older version', async () => {
+    const withVariant = { figurineId: 'fig-1', variantId: 'small', quantity: 2 }
+    localStorage.setItem(
+      'mythland-cart',
+      JSON.stringify({
+        state: { items: [withVariant, { figurineId: 'fig-2', variantId: null, quantity: 1 }] },
+        version: 0,
+      }),
+    )
+
+    await useCartStore.persist.rehydrate()
+
+    expect(useCartStore.getState().items).toEqual([withVariant])
   })
 })

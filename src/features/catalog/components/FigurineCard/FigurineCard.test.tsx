@@ -13,6 +13,7 @@ const figurine: FigurineSummary = {
   pantheon: 'greek',
   characterType: 'god',
   priceFrom: { amount: 1200, oldAmount: null, discountPercent: null },
+  defaultVariantId: 'zeus-15-unpainted',
   heightCm: { from: 15, to: 30 },
   availability: 'in_stock',
   image: { url: '/zeus.webp', alt: 'Фігурка Зевса' },
@@ -76,13 +77,13 @@ describe('FigurineCard', () => {
     expect(screen.getByText(label)).toBeInTheDocument()
   })
 
-  it('adds the figurine to the cart', async () => {
+  it('adds the variant behind the shown price to the cart', async () => {
     const user = renderCard()
 
     await user.click(screen.getByRole('button', { name: 'Додати «Зевс» у кошик' }))
 
     expect(useCartStore.getState().items).toEqual([
-      { figurineId: 'zeus', variantId: null, quantity: 1 },
+      { figurineId: 'zeus', variantId: 'zeus-15-unpainted', quantity: 1 },
     ])
   })
 
