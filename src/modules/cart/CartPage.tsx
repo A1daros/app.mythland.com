@@ -42,16 +42,14 @@ export const CartPage = () => {
   return (
     <PageContent className={styles.page}>
       <Breadcrumbs items={[{ label: 'Головна', to: '/' }, { label: 'Кошик' }]} />
-      <div>
-        <h1 ref={titleRef} tabIndex={-1} className={styles.title}>
-          Кошик
-        </h1>
+      <h1 ref={titleRef} tabIndex={-1} className={styles.title}>
+        Кошик
+      </h1>
 
-        <div role="status" className={styles.status}>
-          {removed && (
-            <RemovedNotice key={itemKey(removed.item)} name={removed.name} onUndo={handleUndo} />
-          )}
-        </div>
+      <div role="status" className={styles.status}>
+        {removed && (
+          <RemovedNotice key={itemKey(removed.item)} name={removed.name} onUndo={handleUndo} />
+        )}
       </div>
 
       {isEmpty && (

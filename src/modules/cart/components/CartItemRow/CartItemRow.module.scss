@@ -155,6 +155,7 @@
   grid-column: 2 / -1;
   align-items: flex-end;
   align-self: center;
+  text-align: right;
   transition: opacity var(--transition-fast);
 
   @include from(md) {

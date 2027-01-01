@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react'
 import { delay, http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { useCartStore, type CartItem } from '@/features/cart'
+import { quoteCart } from '@/mocks/cart'
 import { server } from '@/mocks/server'
 import { apiUrl } from '@/shared/api'
 import { renderRoute } from '@/test/renderRoute'
@@ -131,6 +132,15 @@ describe('CartPage', () => {
     await user.click(row.getByRole('button', { name: /^Прибрати/ }))
 
     expect(summary().getByRole('link', { name: 'Оформити замовлення' })).toBeInTheDocument()
+  })
+
+  it('shows an error instead of hiding an item the API did not price', async () => {
+    server.use(
+      http.post(apiUrl('/cart/quote'), () => HttpResponse.json(quoteCart([zeus])), { once: true }),
+    )
+    renderCart([zeus, thor])
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Не вдалося завантажити кошик.')
   })
 
   it('shows an error, keeps the items and loads again on retry', async () => {
