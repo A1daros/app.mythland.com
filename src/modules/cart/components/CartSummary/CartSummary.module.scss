@@ -1,0 +1,143 @@
+@use '@/styles/mixins' as *;
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  @include from(md) {
+    padding: var(--space-8);
+  }
+}
+
+.title {
+  font-size: var(--font-size-3xl);
+}
+
+.status {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 28px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--font-size-control);
+  transition: opacity var(--transition-fast);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+
+  dt {
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    font-weight: var(--font-weight-semibold);
+    text-align: right;
+  }
+
+  .discount {
+    color: var(--color-danger);
+  }
+}
+
+.checkoutBar {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+
+  @include below(md) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: var(--z-sticky);
+    padding: var(--space-3) var(--space-4) var(--space-5);
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @include from(md) {
+    flex-direction: column;
+    gap: var(--space-5);
+    align-items: stretch;
+    padding-top: var(--space-4);
+    margin-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+// Room for the fixed bar, so it does not cover the end of the footer.
+body:has(.checkoutBar) {
+  @include below(md) {
+    padding-bottom: var(--buy-bar-height);
+  }
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  line-height: var(--line-height-snug);
+  transition: opacity var(--transition-fast);
+
+  @include from(md) {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+
+.totalLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+
+  @include from(md) {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+  }
+}
+
+.totalAmount {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+
+  @include from(md) {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+.checkout {
+  @include below(md) {
+    flex: 1;
+    min-width: 0;
+    padding: 0 var(--space-3);
+  }
+}
+
+.note {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-control);
+  color: var(--color-danger);
+  text-align: center;
+}
+
+.continue {
+  align-self: center;
+  margin-top: var(--space-4);
+}
+
+.stale {
+  opacity: var(--opacity-stale);
+}

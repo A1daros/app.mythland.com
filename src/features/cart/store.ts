@@ -11,8 +11,15 @@ export type CartItem = {
 type CartState = {
   items: CartItem[]
   add: (figurineId: string, variantId: string) => void
+  setQuantity: (figurineId: string, variantId: string, quantity: number) => void
+  remove: (figurineId: string, variantId: string) => void
   removeFigurine: (figurineId: string) => void
+  /** Puts a removed item back at its old position. */
+  restore: (item: CartItem, index: number) => void
 }
+
+const isSameItem = (item: CartItem, figurineId: string, variantId: string) =>
+  item.figurineId === figurineId && item.variantId === variantId
 
 export const useCartStore = create<CartState>()(
   persist(
@@ -20,9 +27,7 @@ export const useCartStore = create<CartState>()(
       items: [],
       add: (figurineId, variantId) =>
         set((state) => {
-          const existing = state.items.find(
-            (item) => item.figurineId === figurineId && item.variantId === variantId,
-          )
+          const existing = state.items.find((item) => isSameItem(item, figurineId, variantId))
           if (!existing) {
             return { items: [...state.items, { figurineId, variantId, quantity: 1 }] }
           }
@@ -32,10 +37,21 @@ export const useCartStore = create<CartState>()(
             ),
           }
         }),
+      setQuantity: (figurineId, variantId, quantity) =>
+        set((state) => ({
+          items: state.items.map((item) =>
+            isSameItem(item, figurineId, variantId) ? { ...item, quantity } : item,
+          ),
+        })),
+      remove: (figurineId, variantId) =>
+        set((state) => ({
+          items: state.items.filter((item) => !isSameItem(item, figurineId, variantId)),
+        })),
       removeFigurine: (figurineId) =>
         set((state) => ({
           items: state.items.filter((item) => item.figurineId !== figurineId),
         })),
+      restore: (item, index) => set((state) => ({ items: state.items.toSpliced(index, 0, item) })),
     }),
     {
       name: 'mythland-cart',
