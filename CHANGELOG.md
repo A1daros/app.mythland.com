@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/A1daros/app.mythland.com/compare/v0.7.0...v0.8.0) (2027-01-01)
+
+
+### Features
+
+* add favorites page with undo after removal ([#27](https://github.com/A1daros/app.mythland.com/issues/27)) ([7ce3cdb](https://github.com/A1daros/app.mythland.com/commit/7ce3cdb01659454f5768d3384e9dde70062b95c9))
+
 ## [0.7.0](https://github.com/A1daros/app.mythland.com/compare/v0.6.0...v0.7.0) (2027-01-01)
 
 
