@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.7.0](https://github.com/A1daros/app.mythland.com/compare/v0.6.0...v0.7.0) (2027-01-01)
+
+
+### Features
+
+* add cart page with quantities and order summary ([#26](https://github.com/A1daros/app.mythland.com/issues/26)) ([00f9157](https://github.com/A1daros/app.mythland.com/commit/00f9157ce79f981fe550daa8f3aa5986705f51c9))
+* add character block to figurine page ([#24](https://github.com/A1daros/app.mythland.com/issues/24)) ([a0f6e84](https://github.com/A1daros/app.mythland.com/commit/a0f6e84bbf71e4d7e23076fdb5fabc290b5e6d81))
+* add figurine details api with variants ([#21](https://github.com/A1daros/app.mythland.com/issues/21)) ([1a08e7a](https://github.com/A1daros/app.mythland.com/commit/1a08e7a209f1b67602faf17139b01e5c71542bb3))
+* add figurine page with variant selection ([#23](https://github.com/A1daros/app.mythland.com/issues/23)) ([3b6195d](https://github.com/A1daros/app.mythland.com/commit/3b6195da45f11d13d58ccc0f52089a9947ceda41))
+
+
+### Bug Fixes
+
+* add a specific variant to the cart from figurine cards ([#25](https://github.com/A1daros/app.mythland.com/issues/25)) ([5c3c8db](https://github.com/A1daros/app.mythland.com/commit/5c3c8db64b86bde19f298223d2be9eb54f262265))
+
 ## [0.6.0](https://github.com/A1daros/app.mythland.com/compare/v0.5.0...v0.6.0) (2026-12-29)
 
 
