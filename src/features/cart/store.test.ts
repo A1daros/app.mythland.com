@@ -48,6 +48,30 @@ describe('cart store', () => {
     ])
   })
 
+  it('changes the quantity of one variant only', () => {
+    const { add, setQuantity } = useCartStore.getState()
+    add('fig-1', 'small')
+    add('fig-1', 'large')
+
+    setQuantity('fig-1', 'large', 5)
+
+    expect(useCartStore.getState().items.map(({ quantity }) => quantity)).toEqual([1, 5])
+  })
+
+  it('removes one variant and puts it back at the same position', () => {
+    const { add, remove, restore } = useCartStore.getState()
+    add('fig-1', 'small')
+    add('fig-1', 'large')
+    add('fig-2', 'small')
+    const before = useCartStore.getState().items
+
+    remove('fig-1', 'large')
+    expect(useCartStore.getState().items).toEqual([before[0], before[2]])
+
+    restore(before[1], 1)
+    expect(useCartStore.getState().items).toEqual(before)
+  })
+
   it('reports whether any variant of a figurine is in the cart', () => {
     const { result } = renderHook(() => useIsInCart('fig-1'))
     expect(result.current).toBe(false)

@@ -11,8 +11,11 @@ export {
   ImageIcon,
   InstagramIcon,
   MailIcon,
+  MinusIcon,
+  PlusIcon,
   SearchMinusIcon,
   SlidersIcon,
   TikTokIcon,
   TruckIcon,
+  type IconProps,
 } from './icons'

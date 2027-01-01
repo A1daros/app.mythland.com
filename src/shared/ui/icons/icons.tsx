@@ -1,6 +1,6 @@
 import type { ReactNode, SVGProps } from 'react'
 
-type IconProps = SVGProps<SVGSVGElement> & { size?: number }
+export type IconProps = SVGProps<SVGSVGElement> & { size?: number }
 
 const StrokeIcon = ({ size = 20, children, ...props }: IconProps & { children: ReactNode }) => (
   <svg
@@ -105,6 +105,18 @@ export const ChevronDownIcon = (props: IconProps) => (
 export const CloseIcon = (props: IconProps) => (
   <StrokeIcon strokeWidth={2} {...props}>
     <path d="M6 6l12 12M18 6 6 18" />
+  </StrokeIcon>
+)
+
+export const MinusIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M6 12h12" />
+  </StrokeIcon>
+)
+
+export const PlusIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M12 6v12M6 12h12" />
   </StrokeIcon>
 )
 
