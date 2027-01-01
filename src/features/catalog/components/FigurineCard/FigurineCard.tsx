@@ -16,9 +16,10 @@ const formatHeight = ({ from, to }: HeightRange) =>
 
 type FigurineCardProps = {
   figurine: FigurineSummary
+  headingLevel?: 'h2' | 'h3'
 }
 
-export const FigurineCard = ({ figurine }: FigurineCardProps) => {
+export const FigurineCard = ({ figurine, headingLevel: Heading = 'h3' }: FigurineCardProps) => {
   const addToCart = useCartStore((state) => state.add)
   const removeFromCart = useCartStore((state) => state.removeFigurine)
   const isInCart = useIsInCart(figurine.id)
@@ -34,11 +35,11 @@ export const FigurineCard = ({ figurine }: FigurineCardProps) => {
           </p>
         )}
       </div>
-      <h3 className={styles.title}>
+      <Heading className={styles.title}>
         <Link to={`/figurines/${figurine.slug}`} className={styles.link}>
           {figurine.name}
         </Link>
-      </h3>
+      </Heading>
       <p className={styles.price}>
         <span className={styles.amount}>від {formatPrice(amount)}</span>
         {oldAmount !== null && (

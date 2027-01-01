@@ -1,0 +1,15 @@
+// Sticky, so the undo stays in view when an item far down the list is removed.
+// The shadow sets it apart from the photos it floats over.
+.status {
+  position: sticky;
+  top: var(--space-4);
+  z-index: var(--z-sticky);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+
+  // Out of the flow, the empty region takes no gap in a flex or grid parent.
+  &:empty {
+    position: absolute;
+    box-shadow: none;
+  }
+}

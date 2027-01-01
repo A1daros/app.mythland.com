@@ -4,6 +4,9 @@ import { persist } from 'zustand/middleware'
 type FavoritesState = {
   ids: string[]
   toggle: (figurineId: string) => void
+  remove: (figurineIds: string[]) => void
+  /** Puts a removed figurine back at its old position. */
+  restore: (figurineId: string, index: number) => void
 }
 
 export const useFavoritesStore = create<FavoritesState>()(
@@ -16,6 +19,10 @@ export const useFavoritesStore = create<FavoritesState>()(
             ? state.ids.filter((id) => id !== figurineId)
             : [...state.ids, figurineId],
         })),
+      remove: (figurineIds) =>
+        set((state) => ({ ids: state.ids.filter((id) => !figurineIds.includes(id)) })),
+      restore: (figurineId, index) =>
+        set((state) => ({ ids: state.ids.toSpliced(index, 0, figurineId) })),
     }),
     { name: 'mythland-favorites' },
   ),

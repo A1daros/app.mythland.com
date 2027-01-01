@@ -84,6 +84,7 @@ export const figurineSortSchema = z.enum(['new', 'price-asc', 'price-desc'])
 
 // Filter values are slugs that the API lists in its facets, so the frontend does not hard-code them.
 export const figurineQuerySchema = z.object({
+  id: z.array(z.string()).optional(),
   pantheon: z.array(z.string()).optional(),
   type: z.array(z.string()).optional(),
   size: z.array(z.string()).optional(),

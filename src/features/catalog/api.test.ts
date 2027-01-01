@@ -32,6 +32,7 @@ describe('getFigurines', () => {
     const urls = captureRequestUrl()
 
     await getFigurines({
+      id: ['fig-1', 'fig-2'],
       pantheon: ['greek', 'norse'],
       type: ['god'],
       size: ['large'],
@@ -42,6 +43,7 @@ describe('getFigurines', () => {
     })
 
     const params = urls[0]?.searchParams
+    expect(params?.getAll('id')).toEqual(['fig-1', 'fig-2'])
     expect(params?.getAll('pantheon')).toEqual(['greek', 'norse'])
     expect(params?.getAll('type')).toEqual(['god'])
     expect(params?.getAll('size')).toEqual(['large'])

@@ -4,7 +4,7 @@ import { figurines } from './data/figurines'
 const DEFAULT_LIMIT = 12
 
 type FacetKey = 'pantheon' | 'type' | 'size'
-type Filters = Record<FacetKey, string[]> & { inStock: boolean }
+type Filters = Record<FacetKey, string[]> & { id: string[]; inStock: boolean }
 type OptionDef = Omit<FacetOption, 'count'>
 
 const pantheonOptions: OptionDef[] = [
@@ -49,6 +49,7 @@ const matches = (figurine: FigurineSummary, filters: Filters, skip?: FacetKey) =
       filters[key].length === 0 ||
       filters[key].some((value) => matchers[key](figurine, value)),
   ) &&
+  (filters.id.length === 0 || filters.id.includes(figurine.id)) &&
   (!filters.inStock || figurine.availability === 'in_stock')
 
 const facet = (key: FacetKey, options: OptionDef[], filters: Filters): FacetOption[] =>
@@ -74,6 +75,7 @@ const sortFigurines = (items: FigurineSummary[], sort: string | null) => {
 
 export const queryFigurines = (params: URLSearchParams): FigurineList => {
   const filters: Filters = {
+    id: params.getAll('id'),
     pantheon: params.getAll('pantheon'),
     type: params.getAll('type'),
     size: params.getAll('size'),

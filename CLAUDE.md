@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-MythLand is an online store for 3D-printed figurines of ancient gods and heroes. It also has a built-in guide to their lore and mythology. Right now it is an early Vite + React 19 + TypeScript single-page app scaffold. Routing, the API layer (TanStack Query + Zod), MSW mocks, the layout (header, footer) and the home page are built. The catalog lists mocked figurines with filters, sorting, active filter chips and a "load more" button (below `lg` the filters open in a full-screen dialog); the figurine page has a gallery, variant selection, a "Who is this?" block linking to the character, specs and related figurines; the cart page has quantities, removal with undo and a summary priced by the API; favorites work as client state (Zustand) without a page of their own yet; other pages are placeholders. There is no backend yet.
+MythLand is an online store for 3D-printed figurines of ancient gods and heroes. It also has a built-in guide to their lore and mythology. Right now it is an early Vite + React 19 + TypeScript single-page app scaffold. Routing, the API layer (TanStack Query + Zod), MSW mocks, the layout (header, footer) and the home page are built. The catalog lists mocked figurines with filters, sorting, active filter chips and a "load more" button (below `lg` the filters open in a full-screen dialog); the figurine page has a gallery, variant selection, a "Who is this?" block linking to the character, specs and related figurines; the cart page has quantities, removal with undo and a summary priced by the API; the favorites page lists the saved figurines, with an undo after removal; other pages are placeholders. There is no backend yet.
 
 ### Planned architecture
 
@@ -113,7 +113,7 @@ src/
   features/               # business logic by domain: catalog, lore, favorites, cart, contact, checkout
                           #   (components/, hooks/, api.ts, schemas.ts, store.ts, index.ts)
   shared/                 # domain-agnostic code
-    ui/                   #   Button/ButtonLink, Checkbox, Select, Chip, Breadcrumbs, Container, Loader, LoadError, EmptyState, icons…
+    ui/                   #   Button/ButtonLink, Checkbox, Select, Chip, Breadcrumbs, Container, Loader, LoadError, EmptyState, Notice, UndoNotice, icons…
     api/                  #   HTTP client (fetch wrapper)
     lib/                  #   utilities (formatPrice, …)
     config/               #   env and app config
@@ -187,7 +187,7 @@ The store and the lore guide link to each other. A figurine page shows a short "
 - Product variants (size, painted or not, material, …) are planned. Details are not defined yet, so do not hard-code a figurine as having a single price or a single option; leave room for variants in data shapes and UI.
 - Admin panel: a separate application, not part of this repo. Analytics dashboards live there. This storefront only collects the data (for example UTM tags from social-media links) and sends it to the backend.
 - Design: the approved home page mockup and its states spec are a Claude design canvas (private to the user): https://claude.ai/artifact/EoWCWmKJCYmhMX26GyK7RF. Its colors, type and spacing are in `_tokens.scss`. Photos are placeholders (`PhotoPlaceholder`) until the user renders the figurines (Blender).
-- Favorites: a list of figurine ids in a persisted Zustand store (`features/favorites`), no account needed. The header shows the count; `/favorites` is a placeholder page.
+- Favorites: a list of figurine ids in a persisted Zustand store (`features/favorites`), no account needed. The header shows the count. `/favorites` loads the cards with `GET /figurines?id=…` (repeated `id`, `limit` = their number); ids that the API no longer returns are dropped from the store. The backend must support this filter.
 - Contact form (home page): name, email, message, validated with Zod, sent as `POST /contact`. The backend must provide this endpoint; until then MSW mocks it.
 
 ## Tooling
