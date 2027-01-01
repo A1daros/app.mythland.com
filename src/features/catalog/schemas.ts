@@ -23,6 +23,8 @@ export const figurineSummarySchema = z.object({
   pantheon: z.string(),
   characterType: z.string(),
   priceFrom: priceSchema,
+  // The variant that priceFrom belongs to: the card adds it to the cart.
+  defaultVariantId: z.string(),
   heightCm: heightRangeSchema,
   availability: availabilitySchema,
   image: imageSchema,
