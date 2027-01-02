@@ -1,15 +1,12 @@
-import clsx from 'clsx'
 import { Link, NavLink } from 'react-router'
 import { useCartCount } from '@/features/cart'
 import { useFavoritesCount } from '@/features/favorites'
 import { Container } from '@/shared/ui/Container'
 import { CartIcon, HeartIcon } from '@/shared/ui/icons'
+import { navItems } from '../../navItems'
+import { Logo } from '../Logo'
+import { MobileMenu } from '../MobileMenu'
 import styles from './Header.module.scss'
-
-const navItems = [
-  { to: '/figurines', label: 'Фігурки' },
-  { to: '/lore', label: 'Міфологія' },
-] as const
 
 export const Header = () => {
   const favoritesCount = useFavoritesCount()
@@ -18,9 +15,7 @@ export const Header = () => {
   return (
     <header className={styles.header} data-surface="dark">
       <Container className={styles.inner}>
-        <Link to="/" className={styles.logo}>
-          MythLand
-        </Link>
+        <Logo />
         <nav aria-label="Головне меню" className={styles.nav}>
           <ul className={styles.navList}>
             {navItems.map((item) => (
@@ -31,11 +26,11 @@ export const Header = () => {
               </li>
             ))}
             <li className={styles.navItem}>
-              <Link to={{ pathname: '/', hash: 'contact' }} className={styles.navLink}>
+              <Link to="/#contact" className={styles.navLink}>
                 Контакти
               </Link>
             </li>
-            <li className={clsx(styles.navItem, styles.actions)}>
+            <li className={styles.actions}>
               <Link
                 to="/favorites"
                 className={styles.iconLink}
@@ -59,6 +54,7 @@ export const Header = () => {
             </li>
           </ul>
         </nav>
+        <MobileMenu />
       </Container>
     </header>
   )

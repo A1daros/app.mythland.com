@@ -1,0 +1,26 @@
+@use '@/styles/mixins' as *;
+
+.logo {
+  display: inline-block;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  letter-spacing: var(--letter-spacing-sm);
+  color: var(--color-dark-text);
+  text-decoration: none;
+  transform-origin: left center;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+
+  @include from(md) {
+    font-size: var(--font-size-logo);
+  }
+
+  @include hover {
+    opacity: 0.85;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: scale(1.05);
+    }
+  }
+}

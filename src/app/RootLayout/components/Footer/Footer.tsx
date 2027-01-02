@@ -1,14 +1,8 @@
 import { Link } from 'react-router'
 import { Container } from '@/shared/ui/Container'
-import { InstagramIcon, MailIcon, TikTokIcon } from '@/shared/ui/icons'
+import { Logo } from '../Logo'
+import { SocialLinks } from '../SocialLinks'
 import styles from './Footer.module.scss'
-
-// Placeholder social links until real accounts exist.
-const socialLinks = [
-  { href: 'https://instagram.com/', label: 'Instagram', Icon: InstagramIcon },
-  { href: 'https://tiktok.com/', label: 'TikTok', Icon: TikTokIcon },
-  { href: 'mailto:hello@example.com', label: 'Написати на пошту', Icon: MailIcon },
-] as const
 
 const linkGroups = [
   {
@@ -43,21 +37,11 @@ export const Footer = () => (
     <Container className={styles.inner}>
       <div className={styles.columns}>
         <div className={styles.brand}>
-          <Link to="/" className={styles.logo}>
-            MythLand
-          </Link>
+          <Logo className={styles.logo} />
           <p className={styles.tagline}>
             3D-друковані фігурки богів і героїв та довідник їхніх міфів.
           </p>
-          <ul className={styles.social} aria-label="Ми в соцмережах">
-            {socialLinks.map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a href={href} className={styles.socialLink} aria-label={label}>
-                  <Icon />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SocialLinks className={styles.social} />
         </div>
         {linkGroups.map((group) => (
           <nav key={group.title} aria-label={group.title} className={styles.group}>
