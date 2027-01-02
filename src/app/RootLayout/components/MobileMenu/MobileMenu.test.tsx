@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { useFavoritesStore } from '@/features/favorites'
 import { renderRoute } from '@/test/renderRoute'
@@ -43,6 +43,17 @@ describe('MobileMenu', () => {
 
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     expect(router.state.location).toMatchObject({ pathname, hash })
+  })
+
+  it('closes when the user goes back in the browser', async () => {
+    const { user, router } = renderRoute('/figurines', routes)
+    await act(() => router.navigate('/lore'))
+    await user.click(screen.getByRole('button', { name: 'Відкрити меню' }))
+
+    await act(() => router.navigate(-1))
+
+    expect(router.state.location.pathname).toBe('/figurines')
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   })
 
   it('closes with Escape and the close button, and returns the focus', async () => {

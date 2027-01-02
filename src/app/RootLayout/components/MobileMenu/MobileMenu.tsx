@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useLocation } from 'react-router'
 import { useCartCount } from '@/features/cart'
 import { useFavoritesCount } from '@/features/favorites'
 import { Container } from '@/shared/ui/Container'
@@ -11,11 +11,13 @@ import { SocialLinks } from '../SocialLinks'
 import styles from './MobileMenu.module.scss'
 
 export const MobileMenu = () => {
-  const [isOpen, setIsOpen] = useState(false)
+  // Bound to one history entry, so the browser's back button closes the menu too.
+  const { key: locationKey } = useLocation()
+  const [openedAt, setOpenedAt] = useState<string | null>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const favoritesCount = useFavoritesCount()
   const cartCount = useCartCount()
-  const close = () => setIsOpen(false)
+  const close = () => setOpenedAt(null)
 
   const savedItems = [
     { to: '/favorites', label: 'Улюблене', count: favoritesCount, Icon: HeartIcon },
@@ -23,7 +25,10 @@ export const MobileMenu = () => {
   ]
 
   return (
-    <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog.Root
+      open={openedAt === locationKey}
+      onOpenChange={(isOpen) => setOpenedAt(isOpen ? locationKey : null)}
+    >
       <Dialog.Trigger ref={triggerRef} className={styles.trigger} aria-label="Відкрити меню">
         <MenuIcon />
       </Dialog.Trigger>
