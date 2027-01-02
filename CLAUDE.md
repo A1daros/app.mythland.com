@@ -31,7 +31,7 @@ When you create or change functionality, write tests for it where they make sens
 - Stack: Vitest (configured in the `test` block of `vite.config.ts`, so tests share the app's aliases and plugins) + jsdom + Testing Library (`@testing-library/react`, `@testing-library/user-event`) + jest-dom matchers.
 - Test files are named `*.test.ts` / `*.test.tsx` and live next to the code they test (`Carousel/Carousel.test.tsx`).
 - Vitest globals are off: import `describe`, `it`, `expect`, `vi` from `vitest` explicitly.
-- `src/test/setup.ts` runs before every test file: it registers jest-dom matchers, cleans up the DOM, resets MSW handlers, clears `localStorage` and resets the Zustand stores (favorites, cart) after each test, and stubs `scrollIntoView` (missing in jsdom). Add new stores to that reset. Shared test helpers go in `src/test/`.
+- `src/test/setup.ts` runs before every test file: it registers jest-dom matchers, cleans up the DOM, resets MSW handlers, clears `localStorage` and resets the Zustand stores (favorites, cart) after each test, and stubs `scrollIntoView` and `scrollTo` (missing in jsdom). Add new stores to that reset. Shared test helpers go in `src/test/`.
 - To test pages and navigation, use `renderRoute(path)` from `@/test/renderRoute`: it renders the real route table in a memory router and returns `user` (userEvent) and `router`. Pages load lazily, so query them with `findBy…` (the async timeout is raised to 3 s in `setup.ts`, because the first lazy import is slow under a full parallel run; do not add per-test timeouts). Pass custom routes as the second argument to test layouts or error boundaries.
 - Test behavior, not implementation: query by role and accessible name (`getByRole`), simulate input with `userEvent`, avoid checking class names or internal state.
 - Mocks are restored after each test (`restoreMocks`). API calls will be mocked with MSW, not by mocking `fetch` (see Tech stack).
@@ -113,7 +113,7 @@ src/
   features/               # business logic by domain: catalog, lore, favorites, cart, contact, checkout
                           #   (components/, hooks/, api.ts, schemas.ts, store.ts, index.ts)
   shared/                 # domain-agnostic code
-    ui/                   #   Button/ButtonLink, Checkbox, Select, Chip, Breadcrumbs, Container, Loader, LoadError, EmptyState, Notice, UndoNotice, icons…
+    ui/                   #   Button/ButtonLink, Checkbox, Select, Chip, Breadcrumbs, Container, Loader, LoadError, EmptyState, Notice, UndoNotice, PageTitle, icons…
     api/                  #   HTTP client (fetch wrapper)
     lib/                  #   utilities (formatPrice, …)
     config/               #   env and app config
@@ -159,6 +159,8 @@ The store and the lore guide link to each other. A figurine page shows a short "
 - Routing: React Router v8 in data mode (`createBrowserRouter` + `RouterProvider`, imported from `react-router`). The route table is `src/app/routes.ts`. Pages load lazily through the route's `lazy` property, which returns the named export, so pages keep the no-default-export rule: `lazy: async () => ({ Component: (await import('@/modules/home')).HomePage })`.
 - Errors: the root route has an `ErrorBoundary` for layout errors, and a pathless child route wraps all pages with a second `ErrorBoundary`, so a failing page shows `RouteError` inside the layout (header and nav stay).
 - Loading: the router loads lazy pages itself, so there is no `Suspense`. The root `HydrateFallback` shows `Loader` while the first page loads, and `RootLayout` shows `Loader` during navigations (`useNavigation().state === 'loading'`).
+- Scrolling: `ScrollRestoration` in `RootLayout` opens a new page at the top, returns to the old place on back and forward, and scrolls to `#anchors`. Navigations that only change the current page (catalog filters) pass `preventScrollReset: true`.
+- Tab titles: every page renders `<PageTitle title="…" />` from `shared/ui` in each of its states; without `title` it shows the site title, which must match `<title>` in `index.html`.
 - Use `Link` / `NavLink` from `react-router` for internal links, never a plain `<a href>`, so navigation stays client-side and respects `basename`.
 - Server state: TanStack Query. `src/app/queryClient.ts` sets the defaults: data stays fresh for 60 s, and failed queries are retried up to 2 times, except client errors (`ApiError` with status 4xx). Each feature exposes hooks (`useFigurines`) and a query key factory (`catalogKeys`); components never call `fetch` or the API functions directly.
 - Client state (cart): Zustand, persisted to `localStorage`. The cart stores only item identifiers (figurine and variant) and quantities, never prices. Prices and availability always come fresh from the API, because they can change (discounts, variants). The cart page sends the items to `POST /cart/quote` (`useCartQuote`), which returns a line for every item (`available` or `unavailable`) and the summary. The backend must provide this endpoint; until then MSW mocks it.

@@ -9,6 +9,7 @@ import { EmptyState } from '@/shared/ui/EmptyState'
 import { Loader } from '@/shared/ui/Loader'
 import { LoadError } from '@/shared/ui/LoadError'
 import { PageContent } from '@/shared/ui/PageContent'
+import { PageTitle } from '@/shared/ui/PageTitle'
 import { Gallery } from './components/Gallery'
 import { Purchase } from './components/Purchase'
 import { RelatedFigurines } from './components/RelatedFigurines'
@@ -23,6 +24,7 @@ const Figurine = ({ figurine }: { figurine: FigurineDetails }) => {
 
   return (
     <>
+      <PageTitle title={figurine.name} />
       <PageContent className={styles.page}>
         <Breadcrumbs
           items={[
@@ -63,13 +65,24 @@ export const FigurinePage = () => {
   const { slug = '' } = useParams()
   const { data, isPending, error, refetch } = useFigurine(slug)
 
+  const isNotFound = error instanceof ApiError && error.status === 404
+
   // key: the next figurine opened from this page starts with its own variant and first photo.
   if (data) return <Figurine key={data.id} figurine={data} />
 
   return (
     <PageContent>
+      <PageTitle
+        title={
+          error
+            ? isNotFound
+              ? 'Такої фігурки немає'
+              : 'Не вдалося завантажити фігурку'
+            : undefined
+        }
+      />
       {isPending && <Loader label="Завантажуємо фігурку…" showLabel />}
-      {error instanceof ApiError && error.status === 404 && (
+      {isNotFound && (
         <EmptyState
           headingLevel="h1"
           title="Такої фігурки немає"
@@ -78,7 +91,7 @@ export const FigurinePage = () => {
           <ButtonLink to="/figurines">До каталогу</ButtonLink>
         </EmptyState>
       )}
-      {error && !(error instanceof ApiError && error.status === 404) && (
+      {error && !isNotFound && (
         <LoadError
           title="Не вдалося завантажити фігурку."
           text="Перевірте з’єднання й спробуйте ще раз."

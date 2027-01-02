@@ -7,6 +7,7 @@ import { CartIcon } from '@/shared/ui/icons'
 import { Loader } from '@/shared/ui/Loader'
 import { LoadError } from '@/shared/ui/LoadError'
 import { PageContent } from '@/shared/ui/PageContent'
+import { PageTitle } from '@/shared/ui/PageTitle'
 import { UndoNotice } from '@/shared/ui/UndoNotice'
 import styles from './CartPage.module.scss'
 import { CartItemRow } from './components/CartItemRow'
@@ -41,6 +42,7 @@ export const CartPage = () => {
 
   return (
     <PageContent className={styles.page}>
+      <PageTitle title="Кошик" />
       <Breadcrumbs items={[{ label: 'Головна', to: '/' }, { label: 'Кошик' }]} />
       <h1 ref={titleRef} tabIndex={-1} className={styles.title}>
         Кошик

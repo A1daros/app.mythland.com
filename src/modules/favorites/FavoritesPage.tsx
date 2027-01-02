@@ -10,6 +10,7 @@ import { Loader } from '@/shared/ui/Loader'
 import { LoadError } from '@/shared/ui/LoadError'
 import { Notice } from '@/shared/ui/Notice'
 import { PageContent } from '@/shared/ui/PageContent'
+import { PageTitle } from '@/shared/ui/PageTitle'
 import { UndoNotice } from '@/shared/ui/UndoNotice'
 import styles from './FavoritesPage.module.scss'
 import { formatUnsold } from './utils/formatUnsold'
@@ -61,6 +62,7 @@ export const FavoritesPage = () => {
 
   return (
     <PageContent className={styles.page}>
+      <PageTitle title="Улюблене" />
       <Breadcrumbs items={[{ label: 'Головна', to: '/' }, { label: 'Улюблене' }]} />
       <div className={styles.intro}>
         <h1 ref={titleRef} tabIndex={-1} className={styles.title}>
