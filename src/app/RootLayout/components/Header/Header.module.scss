@@ -7,47 +7,37 @@
 
 .inner {
   display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--space-4);
-  align-items: stretch;
+  gap: var(--space-2);
+  align-items: center;
   justify-content: space-between;
-  min-height: var(--header-height);
-}
+  min-height: var(--header-height-mobile);
 
-.logo {
-  display: inline-block;
-  align-self: center;
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-logo);
-  letter-spacing: var(--letter-spacing-sm);
-  color: var(--color-dark-text);
-  text-decoration: none;
-  transform-origin: left center;
-  transition:
-    opacity var(--transition-fast),
-    transform var(--transition-fast);
-
-  @include hover {
-    opacity: 0.85;
-
-    @media (prefers-reduced-motion: no-preference) {
-      transform: scale(1.05);
-    }
+  @include from(md) {
+    min-height: var(--header-height);
   }
 }
 
-.nav,
-.navList,
-.navItem {
+.nav {
   display: flex;
+  align-self: stretch;
+  margin-left: auto;
 }
 
 .navList {
-  flex-wrap: wrap;
+  display: flex;
   column-gap: var(--space-7);
   align-items: stretch;
   padding: 0;
   list-style: none;
+}
+
+// On small screens these links are in MobileMenu.
+.navItem {
+  display: none;
+
+  @include from(md) {
+    display: flex;
+  }
 }
 
 // The underline is a bar on the header's bottom border, as wide as the text.
@@ -87,33 +77,19 @@
 }
 
 .actions {
-  gap: var(--space-3);
+  display: flex;
+  gap: var(--space-2);
   align-items: center;
+
+  @include from(md) {
+    gap: var(--space-3);
+  }
 }
 
 .iconLink {
+  @include round-button-dark;
+
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  color: var(--color-dark-text);
-  border: 1px solid var(--color-dark-border-strong);
-  border-radius: var(--radius-full);
-  transition:
-    color var(--transition-fast),
-    background-color var(--transition-fast),
-    border-color var(--transition-fast);
-
-  @include hover {
-    color: var(--color-gold);
-    border-color: var(--color-gold);
-  }
-
-  &:active {
-    background-color: var(--color-dark-border);
-  }
 }
 
 .badge {
@@ -121,8 +97,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  top: -10px;
-  right: -12px;
+  top: -7px;
+  right: -7px;
   min-width: 20px;
   height: 20px;
   padding: 0 var(--space-1);
@@ -133,4 +109,9 @@
   background-color: var(--color-gold);
   border: 2px solid var(--color-dark-bg);
   border-radius: var(--radius-full);
+
+  @include from(md) {
+    top: -10px;
+    right: -12px;
+  }
 }

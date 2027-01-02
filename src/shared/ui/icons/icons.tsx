@@ -108,6 +108,12 @@ export const CloseIcon = (props: IconProps) => (
   </StrokeIcon>
 )
 
+export const MenuIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </StrokeIcon>
+)
+
 export const MinusIcon = (props: IconProps) => (
   <StrokeIcon {...props}>
     <path d="M6 12h12" />

@@ -11,6 +11,7 @@ export {
   ImageIcon,
   InstagramIcon,
   MailIcon,
+  MenuIcon,
   MinusIcon,
   PlusIcon,
   SearchMinusIcon,

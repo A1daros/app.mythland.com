@@ -1,0 +1,127 @@
+@use '@/styles/mixins' as *;
+
+.trigger {
+  @include round-button-dark;
+
+  @include from(md) {
+    display: none;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--color-dark-text);
+  background-color: var(--color-dark-bg);
+}
+
+.title {
+  @include visually-hidden;
+}
+
+.header {
+  border-bottom: 1px solid var(--color-dark-border);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height-mobile);
+}
+
+.close {
+  @include round-button-dark;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-6);
+  justify-content: space-between;
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-6);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.list {
+  padding: 0;
+  list-style: none;
+
+  > li {
+    border-bottom: 1px solid var(--color-dark-border);
+  }
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-snug);
+  color: var(--color-dark-text);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+
+  @include hover {
+    color: var(--color-dark-text-strong);
+  }
+
+  &:active,
+  &[aria-current='page'] {
+    color: var(--color-gold);
+
+    .linkText {
+      border-bottom-color: var(--color-gold);
+    }
+  }
+}
+
+.linkText {
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transition-fast);
+}
+
+.savedLink {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 56px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-dark-text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+
+  @include hover {
+    color: var(--color-dark-text-strong);
+  }
+
+  &:active,
+  &[aria-current='page'] {
+    color: var(--color-gold);
+  }
+}
+
+.count {
+  margin-left: auto;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gold);
+}

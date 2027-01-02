@@ -28,25 +28,7 @@
 }
 
 .logo {
-  display: inline-block;
   align-self: flex-start;
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-logo);
-  letter-spacing: var(--letter-spacing-sm);
-  color: var(--color-dark-text);
-  text-decoration: none;
-  transform-origin: left center;
-  transition:
-    opacity var(--transition-fast),
-    transform var(--transition-fast);
-
-  @include hover {
-    opacity: 0.85;
-
-    @media (prefers-reduced-motion: no-preference) {
-      transform: scale(1.05);
-    }
-  }
 }
 
 .tagline {
@@ -55,35 +37,7 @@
 }
 
 .social {
-  display: flex;
-  gap: var(--space-3);
-  padding: 0;
-  margin: var(--space-2) 0 0;
-  list-style: none;
-}
-
-.socialLink {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  color: var(--color-dark-text);
-  border: 1px solid var(--color-dark-border-strong);
-  border-radius: var(--radius-full);
-  transition:
-    color var(--transition-fast),
-    background-color var(--transition-fast),
-    border-color var(--transition-fast);
-
-  @include hover {
-    color: var(--color-gold);
-    border-color: var(--color-gold);
-  }
-
-  &:active {
-    background-color: var(--color-dark-border);
-  }
+  margin-top: var(--space-2);
 }
 
 .group {
