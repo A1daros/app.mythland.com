@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/A1daros/app.mythland.com/compare/v0.11.0...v0.12.0) (2027-01-02)
+
+
+### Features
+
+* add back-to-top button and fix narrow phone layouts ([#35](https://github.com/A1daros/app.mythland.com/issues/35)) ([49e4c29](https://github.com/A1daros/app.mythland.com/commit/49e4c29b97138dbdd2ac412938eb72388ab9faaf))
+
 ## [0.11.0](https://github.com/A1daros/app.mythland.com/compare/v0.10.0...v0.11.0) (2027-01-02)
 
 
