@@ -54,6 +54,10 @@ describe('MobileMenu', () => {
 
     expect(router.state.location.pathname).toBe('/figurines')
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+
+    await act(() => router.navigate(1))
+    expect(router.state.location.pathname).toBe('/lore')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('closes with Escape and the close button, and returns the focus', async () => {

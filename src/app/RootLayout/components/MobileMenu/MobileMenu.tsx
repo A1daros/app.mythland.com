@@ -14,6 +14,7 @@ export const MobileMenu = () => {
   // Bound to one history entry, so the browser's back button closes the menu too.
   const { key: locationKey } = useLocation()
   const [openedAt, setOpenedAt] = useState<string | null>(null)
+  if (openedAt !== null && openedAt !== locationKey) setOpenedAt(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const favoritesCount = useFavoritesCount()
   const cartCount = useCartCount()
