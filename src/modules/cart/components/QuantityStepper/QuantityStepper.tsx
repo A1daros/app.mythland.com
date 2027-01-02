@@ -4,17 +4,25 @@ import styles from './QuantityStepper.module.scss'
 type QuantityStepperProps = {
   label: string
   value: number
+  max: number
   onChange: (value: number) => void
   className?: string
 }
 
-export const QuantityStepper = ({ label, value, onChange, className }: QuantityStepperProps) => {
+export const QuantityStepper = ({
+  label,
+  value,
+  max,
+  onChange,
+  className,
+}: QuantityStepperProps) => {
   const isMin = value <= 1
+  const isMax = value >= max
 
   return (
     <div role="group" aria-label={label} className={className}>
       <div className={styles.stepper}>
-        {/* aria-disabled, not disabled: the button keeps keyboard focus when the value reaches 1. */}
+        {/* aria-disabled, not disabled: the button keeps keyboard focus when the value reaches a limit. */}
         <button
           type="button"
           className={styles.button}
@@ -33,11 +41,17 @@ export const QuantityStepper = ({ label, value, onChange, className }: QuantityS
           type="button"
           className={styles.button}
           aria-label="Збільшити кількість"
-          onClick={() => onChange(value + 1)}
+          aria-disabled={isMax}
+          onClick={() => {
+            if (!isMax) onChange(value + 1)
+          }}
         >
           <PlusIcon size={18} />
         </button>
       </div>
+      <p role="status" className={styles.limit}>
+        {isMax && `Не більше ${max} шт.`}
+      </p>
     </div>
   )
 }

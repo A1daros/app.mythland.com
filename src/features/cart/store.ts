@@ -8,12 +8,16 @@ export type CartItem = {
   quantity: number
 }
 
+// Per variant. The backend must check it too: this one only guides the customer.
+export const MAX_ITEM_QUANTITY = 10
+
+const limitQuantity = (quantity: number) => Math.min(quantity, MAX_ITEM_QUANTITY)
+
 type CartState = {
   items: CartItem[]
   add: (figurineId: string, variantId: string) => void
   setQuantity: (figurineId: string, variantId: string, quantity: number) => void
   remove: (figurineId: string, variantId: string) => void
-  removeFigurine: (figurineId: string) => void
   /** Puts a removed item back at its old position. */
   restore: (item: CartItem, index: number) => void
 }
@@ -33,33 +37,38 @@ export const useCartStore = create<CartState>()(
           }
           return {
             items: state.items.map((item) =>
-              item === existing ? { ...item, quantity: item.quantity + 1 } : item,
+              item === existing ? { ...item, quantity: limitQuantity(item.quantity + 1) } : item,
             ),
           }
         }),
       setQuantity: (figurineId, variantId, quantity) =>
         set((state) => ({
           items: state.items.map((item) =>
-            isSameItem(item, figurineId, variantId) ? { ...item, quantity } : item,
+            isSameItem(item, figurineId, variantId)
+              ? { ...item, quantity: limitQuantity(quantity) }
+              : item,
           ),
         })),
       remove: (figurineId, variantId) =>
         set((state) => ({
           items: state.items.filter((item) => !isSameItem(item, figurineId, variantId)),
         })),
-      removeFigurine: (figurineId) =>
-        set((state) => ({
-          items: state.items.filter((item) => item.figurineId !== figurineId),
-        })),
       restore: (item, index) => set((state) => ({ items: state.items.toSpliced(index, 0, item) })),
     }),
     {
       name: 'mythland-cart',
-      version: 1,
+      version: 2,
       // Version 0 could hold items without a variant, which have no price and cannot be ordered.
+      // Version 1 had no quantity limit.
       migrate: (persisted) => {
-        const { items } = persisted as { items: (CartItem | { variantId: null })[] }
-        return { items: items.filter((item) => item.variantId !== null) } as CartState
+        const { items } = persisted as {
+          items: (CartItem | (Omit<CartItem, 'variantId'> & { variantId: null }))[]
+        }
+        return {
+          items: items
+            .filter((item) => item.variantId !== null)
+            .map((item) => ({ ...item, quantity: limitQuantity(item.quantity) })),
+        } as CartState
       },
     },
   ),

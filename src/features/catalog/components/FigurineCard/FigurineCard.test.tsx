@@ -87,22 +87,15 @@ describe('FigurineCard', () => {
     ])
   })
 
-  it('marks the figurine as in the cart and removes it on the next click', async () => {
+  it('links to the cart once the figurine is there', async () => {
     const user = renderCard()
 
     await user.click(screen.getByRole('button', { name: 'Додати «Зевс» у кошик' }))
 
-    const remove = screen.getByRole('button', { name: 'Прибрати «Зевс» з кошика' })
-    expect(remove).toHaveAttribute('aria-pressed', 'true')
-    expect(remove).toHaveTextContent('У кошику')
-
-    await user.click(remove)
-
-    expect(useCartStore.getState().items).toEqual([])
-    expect(screen.getByRole('button', { name: 'Додати «Зевс» у кошик' })).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    )
+    const cartLink = screen.getByRole('link', { name: '«Зевс» у кошику, перейти до кошика' })
+    expect(cartLink).toHaveAttribute('href', '/cart')
+    expect(cartLink).toHaveFocus()
+    expect(screen.queryByRole('button', { name: /кошик/ })).not.toBeInTheDocument()
   })
 
   it('toggles the figurine in favorites', async () => {

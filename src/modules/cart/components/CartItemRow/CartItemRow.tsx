@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { Link } from 'react-router'
-import type { CartLine } from '@/features/cart'
+import { MAX_ITEM_QUANTITY, type CartLine } from '@/features/cart'
 import { availabilityNames } from '@/features/catalog'
 import { formatPrice } from '@/shared/lib'
 import { Button, ButtonLink } from '@/shared/ui/Button'
@@ -81,6 +81,7 @@ export const CartItemRow = ({
           <QuantityStepper
             label={`Кількість: ${fullName}`}
             value={quantity}
+            max={MAX_ITEM_QUANTITY}
             onChange={onQuantityChange}
             className={styles.quantity}
           />

@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { useCartStore, useIsInCart } from './store'
+import { MAX_ITEM_QUANTITY, useCartStore, useIsInCart } from './store'
 
 describe('cart store', () => {
   it('adds a new item with quantity 1 and increments it on repeat', () => {
@@ -35,19 +35,6 @@ describe('cart store', () => {
     ])
   })
 
-  it('removes every variant of a figurine and keeps the others', () => {
-    const { add, removeFigurine } = useCartStore.getState()
-    add('fig-1', 'small')
-    add('fig-1', 'large')
-    add('fig-2', 'small')
-
-    removeFigurine('fig-1')
-
-    expect(useCartStore.getState().items).toEqual([
-      { figurineId: 'fig-2', variantId: 'small', quantity: 1 },
-    ])
-  })
-
   it('changes the quantity of one variant only', () => {
     const { add, setQuantity } = useCartStore.getState()
     add('fig-1', 'small')
@@ -56,6 +43,17 @@ describe('cart store', () => {
     setQuantity('fig-1', 'large', 5)
 
     expect(useCartStore.getState().items.map(({ quantity }) => quantity)).toEqual([1, 5])
+  })
+
+  it('never holds more of one variant than the limit', () => {
+    const { add, setQuantity } = useCartStore.getState()
+    add('fig-1', 'small')
+
+    setQuantity('fig-1', 'small', MAX_ITEM_QUANTITY + 5)
+    expect(useCartStore.getState().items[0].quantity).toBe(MAX_ITEM_QUANTITY)
+
+    add('fig-1', 'small')
+    expect(useCartStore.getState().items[0].quantity).toBe(MAX_ITEM_QUANTITY)
   })
 
   it('removes one variant and puts it back at the same position', () => {
@@ -94,5 +92,14 @@ describe('cart store', () => {
     await useCartStore.persist.rehydrate()
 
     expect(useCartStore.getState().items).toEqual([withVariant])
+  })
+
+  it('cuts quantities over the limit in a cart saved by an older version', async () => {
+    const item = { figurineId: 'fig-1', variantId: 'small', quantity: 999 }
+    localStorage.setItem('mythland-cart', JSON.stringify({ state: { items: [item] }, version: 1 }))
+
+    await useCartStore.persist.rehydrate()
+
+    expect(useCartStore.getState().items).toEqual([{ ...item, quantity: MAX_ITEM_QUANTITY }])
   })
 })
