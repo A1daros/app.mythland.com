@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/A1daros/app.mythland.com/compare/v0.8.0...v0.9.0) (2027-01-02)
+
+
+### Features
+
+* add mobile header with full-screen menu ([#29](https://github.com/A1daros/app.mythland.com/issues/29)) ([e902bd1](https://github.com/A1daros/app.mythland.com/commit/e902bd1d4065398a92414b1375d284cec54debd7))
+
 ## [0.8.0](https://github.com/A1daros/app.mythland.com/compare/v0.7.0...v0.8.0) (2027-01-01)
 
 
