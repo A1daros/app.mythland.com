@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { useCartStore } from '@/features/cart'
@@ -124,6 +124,7 @@ describe('FigurinePage', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'До каталогу' })).toHaveAttribute('href', '/figurines')
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    await waitFor(() => expect(document.title).toBe('Такої фігурки немає — MythLand'))
   })
 
   it('shows an error and loads again on retry', async () => {

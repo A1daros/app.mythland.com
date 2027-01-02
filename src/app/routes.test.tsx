@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { renderRoute } from '@/test/renderRoute'
 
@@ -8,19 +8,20 @@ const findPageHeading = (name: string | RegExp) => screen.findByRole('heading', 
 
 describe('routes', () => {
   it.each([
-    ['/', HOME_HEADING],
-    ['/figurines', 'Каталог фігурок'],
-    ['/figurines/zeus-thunderer', 'Зевс Громовержець'],
-    ['/lore', 'Міфологія'],
-    ['/lore/greek', 'Пантеон: greek'],
-    ['/lore/greek/zeus', 'Персонаж: zeus'],
-    ['/favorites', 'Улюблене'],
-    ['/cart', 'Кошик'],
-    ['/checkout', 'Оформлення замовлення'],
-  ])('renders the page for %s', async (path, heading) => {
+    ['/', HOME_HEADING, 'MythLand — 3D-друковані фігурки богів і героїв'],
+    ['/figurines', 'Каталог фігурок', 'Каталог фігурок — MythLand'],
+    ['/figurines/zeus-thunderer', 'Зевс Громовержець', 'Зевс Громовержець — MythLand'],
+    ['/lore', 'Міфологія', 'Міфологія — MythLand'],
+    ['/lore/greek', 'Пантеон: greek', 'Пантеон: greek — MythLand'],
+    ['/lore/greek/zeus', 'Персонаж: zeus', 'Персонаж: zeus — MythLand'],
+    ['/favorites', 'Улюблене', 'Улюблене — MythLand'],
+    ['/cart', 'Кошик', 'Кошик — MythLand'],
+    ['/checkout', 'Оформлення замовлення', 'Оформлення замовлення — MythLand'],
+  ])('renders the page for %s and names the browser tab', async (path, heading, title) => {
     renderRoute(path)
 
     expect(await findPageHeading(heading)).toBeInTheDocument()
+    await waitFor(() => expect(document.title).toBe(title))
   })
 
   it('passes the pantheon to the character page', async () => {
@@ -34,6 +35,7 @@ describe('routes', () => {
     renderRoute('/no-such-page')
 
     expect(await findPageHeading('Сторінку не знайдено')).toBeInTheDocument()
+    await waitFor(() => expect(document.title).toBe('Сторінку не знайдено — MythLand'))
     expect(screen.getByRole('navigation', { name: 'Головне меню' })).toBeInTheDocument()
   })
 })

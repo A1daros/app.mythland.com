@@ -11,6 +11,7 @@ import { Container } from '@/shared/ui/Container'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { Loader } from '@/shared/ui/Loader'
 import { LoadError } from '@/shared/ui/LoadError'
+import { PageTitle } from '@/shared/ui/PageTitle'
 import styles from './CatalogPage.module.scss'
 import type { FilterGroup } from './catalogParams'
 import { ActiveFilters } from './components/ActiveFilters'
@@ -69,6 +70,7 @@ export const CatalogPage = () => {
 
   return (
     <>
+      <PageTitle title="Каталог фігурок" />
       <div className={styles.intro}>
         <Container className={styles.introContent}>
           <Breadcrumbs items={[{ label: 'Головна', to: '/' }, { label: 'Каталог' }]} />

@@ -13,6 +13,7 @@ beforeAll(() => {
   server.listen({ onUnhandledFrame: 'error' })
   // jsdom does not implement scrolling.
   Element.prototype.scrollIntoView = vi.fn()
+  window.scrollTo = vi.fn()
 })
 
 // Vitest globals are off, so Testing Library cannot clean up on its own.

@@ -1,5 +1,6 @@
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router'
 import { PageContent } from '@/shared/ui/PageContent'
+import { PageTitle } from '@/shared/ui/PageTitle'
 import styles from './RouteError.module.scss'
 
 export const RouteError = () => {
@@ -15,6 +16,7 @@ export const RouteError = () => {
 
   return (
     <PageContent>
+      <PageTitle title="Щось пішло не так" />
       <section className={styles.routeError} role="alert">
         <h1>Щось пішло не так</h1>
         <p>{details}</p>
