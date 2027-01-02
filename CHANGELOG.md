@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/A1daros/app.mythland.com/compare/v0.9.0...v0.10.0) (2027-01-02)
+
+
+### Features
+
+* add scroll restoration and page titles ([#31](https://github.com/A1daros/app.mythland.com/issues/31)) ([93ac981](https://github.com/A1daros/app.mythland.com/commit/93ac9819b12f2f7102863271a6112a98d893ced7))
+
 ## [0.9.0](https://github.com/A1daros/app.mythland.com/compare/v0.8.0...v0.9.0) (2027-01-02)
 
 
