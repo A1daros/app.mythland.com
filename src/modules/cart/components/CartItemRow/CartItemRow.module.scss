@@ -2,11 +2,15 @@
 
 .row {
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
+  grid-template-columns: 64px minmax(0, 1fr);
   gap: var(--space-3);
   align-items: start;
   padding: var(--space-4) 0;
   border-bottom: 1px solid var(--color-border);
+
+  @include from(xs) {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
 
   @include from(md) {
     grid-template-columns: 120px minmax(0, 1fr);
@@ -29,10 +33,14 @@
 
 .photo {
   display: block;
-  height: 104px;
+  height: 76px;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+
+  @include from(xs) {
+    height: 104px;
+  }
 
   @include from(md) {
     height: 140px;
@@ -64,8 +72,12 @@
 }
 
 .name {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-xl);
   line-height: var(--line-height-snug);
+
+  @include from(xs) {
+    font-size: var(--font-size-2xl);
+  }
 }
 
 .nameLink {
@@ -143,20 +155,31 @@
 }
 
 .quantity {
+  grid-column: 1 / -1;
+
+  @include from(xs) {
+    grid-column: 1;
+  }
+
   @include from(md) {
     grid-row: 1 / -1;
     grid-column: 2;
   }
 }
 
+// Next to the quantity there is no room for a five-digit price on the narrowest phones.
 .price {
   display: flex;
   flex-direction: column;
-  grid-column: 2 / -1;
-  align-items: flex-end;
-  align-self: center;
-  text-align: right;
+  grid-column: 1 / -1;
   transition: opacity var(--transition-fast);
+
+  @include from(xs) {
+    grid-column: 2 / -1;
+    align-items: flex-end;
+    align-self: center;
+    text-align: right;
+  }
 
   @include from(md) {
     grid-row: 1 / -1;

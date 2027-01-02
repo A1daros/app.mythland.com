@@ -1,5 +1,6 @@
 export {
   AlertIcon,
+  ArrowUpIcon,
   CartIcon,
   CheckIcon,
   ChevronDownIcon,

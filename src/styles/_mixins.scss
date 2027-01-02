@@ -1,6 +1,7 @@
 @use 'sass:map';
 
 $breakpoints: (
+  xs: 390px,
   sm: 480px,
   md: 768px,
   lg: 1024px,

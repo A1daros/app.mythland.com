@@ -79,6 +79,9 @@
   gap: var(--space-3);
   justify-content: space-between;
   padding-top: var(--space-6);
+
+  // Room for the fixed back-to-top button, which would cover the text at the page end.
+  padding-right: var(--space-11);
   font-size: var(--font-size-sm);
   color: var(--color-dark-text-subtle);
   border-top: 1px solid var(--color-dark-border);

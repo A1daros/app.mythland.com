@@ -5,10 +5,11 @@ import { Select } from '@/shared/ui/Select'
 import { formatTotal } from '../../utils/formatTotal'
 import styles from './CatalogToolbar.module.scss'
 
+// Short, because on phones the select is only half a row wide.
 const sortNames: Record<FigurineSort, string> = {
-  new: 'Спочатку нові',
-  'price-asc': 'Спочатку дешевші',
-  'price-desc': 'Спочатку дорожчі',
+  new: 'Новинки',
+  'price-asc': 'Дешевші',
+  'price-desc': 'Дорожчі',
 }
 
 type CatalogToolbarProps = {

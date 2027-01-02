@@ -14,6 +14,8 @@ beforeAll(() => {
   // jsdom does not implement scrolling.
   Element.prototype.scrollIntoView = vi.fn()
   window.scrollTo = vi.fn()
+  window.matchMedia = (query) =>
+    ({ ...new EventTarget(), matches: false, media: query }) as MediaQueryList
 })
 
 // Vitest globals are off, so Testing Library cannot clean up on its own.
