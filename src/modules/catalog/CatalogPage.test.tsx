@@ -134,10 +134,7 @@ describe('CatalogPage', () => {
     const { user, router } = renderRoute('/figurines?pantheon=norse')
     await waitForTotal('Знайдено 4 фігурки')
 
-    await user.selectOptions(
-      screen.getByRole('combobox', { name: 'Сортування' }),
-      'Спочатку дешевші',
-    )
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Сортування' }), 'Дешевші')
 
     await waitFor(() => expect(cardNames()).toEqual(['Фрейя', 'Локі', 'Тор', 'Одін']))
     expect(router.state.location.search).toBe('?pantheon=norse&sort=price-asc')

@@ -1,0 +1,20 @@
+@use '@/styles/mixins' as *;
+
+.wrapper {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + var(--bottom-bar-height));
+  z-index: var(--z-sticky);
+  background-color: var(--color-dark-bg);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+
+  @include from(md) {
+    right: var(--space-6);
+    bottom: calc(var(--space-6) + var(--bottom-bar-height));
+  }
+}
+
+.button {
+  @include round-button-dark;
+}

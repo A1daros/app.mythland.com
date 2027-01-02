@@ -82,7 +82,9 @@
 // Room for the fixed bar, so it does not cover the end of the footer.
 body:has(.buyBar) {
   @include below(md) {
-    padding-bottom: var(--buy-bar-height);
+    --bottom-bar-height: var(--buy-bar-height);
+
+    padding-bottom: var(--bottom-bar-height);
   }
 }
 

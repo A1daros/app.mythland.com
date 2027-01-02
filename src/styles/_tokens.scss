@@ -136,6 +136,9 @@
   --header-height: 80px;
   --header-height-mobile: 64px;
   --buy-bar-height: 86px;
+
+  /* A page with a fixed bottom bar sets it on body, so the back-to-top button sits above the bar. */
+  --bottom-bar-height: 0px;
   --focus-ring-width: 2px;
   --opacity-stale: 0.5;
   --transition-fast: 200ms ease-out;

@@ -96,6 +96,12 @@ export const TruckIcon = (props: IconProps) => (
   </StrokeIcon>
 )
 
+export const ArrowUpIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </StrokeIcon>
+)
+
 export const ChevronDownIcon = (props: IconProps) => (
   <StrokeIcon {...props}>
     <path d="m6 9 6 6 6-6" />

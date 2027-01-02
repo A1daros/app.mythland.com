@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import { Link, NavLink } from 'react-router'
 import { useCartCount } from '@/features/cart'
 import { useFavoritesCount } from '@/features/favorites'
@@ -8,12 +9,12 @@ import { Logo } from '../Logo'
 import { MobileMenu } from '../MobileMenu'
 import styles from './Header.module.scss'
 
-export const Header = () => {
+export const Header = ({ ref }: { ref?: Ref<HTMLElement> }) => {
   const favoritesCount = useFavoritesCount()
   const cartCount = useCartCount()
 
   return (
-    <header className={styles.header} data-surface="dark">
+    <header ref={ref} className={styles.header} data-surface="dark">
       <Container className={styles.inner}>
         <Logo />
         <nav aria-label="Головне меню" className={styles.nav}>
