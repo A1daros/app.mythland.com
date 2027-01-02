@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { useCartStore, useIsInCart } from '@/features/cart'
 import { FavoriteButton } from '@/features/favorites'
 import { getCharacterTypeName, getPantheonRegion } from '@/features/lore'
-import { formatPrice } from '@/shared/lib'
+import { formatPrice, ignoreDoubleClick } from '@/shared/lib'
 import { Button, ButtonLink } from '@/shared/ui/Button'
 import { CartIcon } from '@/shared/ui/icons'
 import { PhotoPlaceholder } from '@/shared/ui/PhotoPlaceholder'
@@ -82,6 +82,7 @@ export const FigurineCard = ({ figurine, headingLevel: Heading = 'h3' }: Figurin
           <ButtonLink
             ref={cartLinkRef}
             to="/cart"
+            onClick={ignoreDoubleClick}
             className={styles.cartButton}
             aria-label={`«${figurine.name}» у кошику, перейти до кошика`}
           >

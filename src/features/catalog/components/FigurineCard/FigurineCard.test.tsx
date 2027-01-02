@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, useLocation } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { useCartStore } from '@/features/cart'
 import type { FigurineSummary } from '../../schemas'
@@ -19,9 +19,12 @@ const figurine: FigurineSummary = {
   image: { url: '/zeus.webp', alt: 'Фігурка Зевса' },
 }
 
+const CurrentPath = () => <p data-testid="path">{useLocation().pathname}</p>
+
 const renderCard = (props: Partial<FigurineSummary> = {}) => {
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={['/figurines']}>
+      <CurrentPath />
       <FigurineCard figurine={{ ...figurine, ...props }} />
     </MemoryRouter>,
   )
@@ -96,6 +99,19 @@ describe('FigurineCard', () => {
     expect(cartLink).toHaveAttribute('href', '/cart')
     expect(cartLink).toHaveFocus()
     expect(screen.queryByRole('button', { name: /кошик/ })).not.toBeInTheDocument()
+  })
+
+  it('ignores the second click of a double click on the button that became a link', async () => {
+    const user = renderCard()
+    await user.click(screen.getByRole('button', { name: 'Додати «Зевс» у кошик' }))
+    const cartLink = screen.getByRole('link', { name: /^«Зевс» у кошику/ })
+
+    fireEvent.click(cartLink, { detail: 2 })
+
+    expect(screen.getByTestId('path')).toHaveTextContent('/figurines')
+
+    await user.click(cartLink)
+    expect(screen.getByTestId('path')).toHaveTextContent('/cart')
   })
 
   it('toggles the figurine in favorites', async () => {
