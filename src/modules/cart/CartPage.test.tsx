@@ -81,6 +81,22 @@ describe('CartPage', () => {
     expect(useCartStore.getState().items).toEqual([zeus])
   })
 
+  it('stops at the quantity limit and explains it', async () => {
+    const { user } = renderCart([{ ...zeus, quantity: 9 }])
+    const row = await findItem('Зевс Громовержець')
+    const increase = row.getByRole('button', { name: 'Збільшити кількість' })
+    expect(row.queryByText('Не більше 10 шт.')).not.toBeInTheDocument()
+
+    await user.click(increase)
+
+    expect(row.getByText('Не більше 10 шт.')).toBeInTheDocument()
+    expect(increase).toHaveAttribute('aria-disabled', 'true')
+    expect(increase).toHaveFocus()
+
+    await user.click(increase)
+    expect(useCartStore.getState().items).toEqual([{ ...zeus, quantity: 10 }])
+  })
+
   it('removes an item and puts it back with its quantity', async () => {
     const { user } = renderCart([thor, zeus])
     await findItem('Тор')

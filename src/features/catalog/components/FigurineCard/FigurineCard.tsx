@@ -1,10 +1,11 @@
 import clsx from 'clsx'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useCartStore, useIsInCart } from '@/features/cart'
 import { FavoriteButton } from '@/features/favorites'
 import { getCharacterTypeName, getPantheonRegion } from '@/features/lore'
-import { formatPrice } from '@/shared/lib'
-import { Button } from '@/shared/ui/Button'
+import { formatPrice, ignoreDoubleClick } from '@/shared/lib'
+import { Button, ButtonLink } from '@/shared/ui/Button'
 import { CartIcon } from '@/shared/ui/icons'
 import { PhotoPlaceholder } from '@/shared/ui/PhotoPlaceholder'
 import type { FigurineSummary, HeightRange } from '../../schemas'
@@ -21,9 +22,15 @@ type FigurineCardProps = {
 
 export const FigurineCard = ({ figurine, headingLevel: Heading = 'h3' }: FigurineCardProps) => {
   const addToCart = useCartStore((state) => state.add)
-  const removeFromCart = useCartStore((state) => state.removeFigurine)
   const isInCart = useIsInCart(figurine.id)
+  const cartLinkRef = useRef<HTMLAnchorElement>(null)
+  const [justAdded, setJustAdded] = useState(false)
   const { amount, oldAmount, discountPercent } = figurine.priceFrom
+
+  // The add button is replaced by the cart link, so focus moves there instead of being lost.
+  useEffect(() => {
+    if (justAdded) cartLinkRef.current?.focus({ preventScroll: true })
+  }, [justAdded])
 
   return (
     <article className={styles.card}>
@@ -71,22 +78,29 @@ export const FigurineCard = ({ figurine, headingLevel: Heading = 'h3' }: Figurin
         {availabilityNames[figurine.availability]}
       </p>
       <div className={styles.actions}>
-        <Button
-          variant={isInCart ? 'primary' : 'secondary'}
-          className={styles.cartButton}
-          aria-pressed={isInCart}
-          aria-label={
-            isInCart ? `Прибрати «${figurine.name}» з кошика` : `Додати «${figurine.name}» у кошик`
-          }
-          onClick={() =>
-            isInCart
-              ? removeFromCart(figurine.id)
-              : addToCart(figurine.id, figurine.defaultVariantId)
-          }
-        >
-          <CartIcon size={18} />
-          {isInCart ? 'У кошику' : 'У кошик'}
-        </Button>
+        {isInCart ? (
+          <ButtonLink
+            ref={cartLinkRef}
+            to="/cart"
+            onClick={ignoreDoubleClick}
+            className={styles.cartButton}
+            aria-label={`«${figurine.name}» у кошику, перейти до кошика`}
+          >
+            <CartIcon size={18} />У кошику
+          </ButtonLink>
+        ) : (
+          <Button
+            variant="secondary"
+            className={styles.cartButton}
+            aria-label={`Додати «${figurine.name}» у кошик`}
+            onClick={() => {
+              addToCart(figurine.id, figurine.defaultVariantId)
+              setJustAdded(true)
+            }}
+          >
+            <CartIcon size={18} />У кошик
+          </Button>
+        )}
         <FavoriteButton figurineId={figurine.id} name={figurine.name} className={styles.favorite} />
       </div>
     </article>

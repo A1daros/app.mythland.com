@@ -7,7 +7,7 @@ import {
 } from '@/features/catalog'
 import { useCartStore, useIsVariantInCart } from '@/features/cart'
 import { FavoriteButton } from '@/features/favorites'
-import { formatPrice } from '@/shared/lib'
+import { formatPrice, ignoreDoubleClick } from '@/shared/lib'
 import { Button, ButtonLink } from '@/shared/ui/Button'
 import { CartIcon, CheckIcon, CubeIcon, TruckIcon } from '@/shared/ui/icons'
 import { getOptionLabel, isValueAvailable, pickVariant } from '../../utils/variants'
@@ -85,6 +85,7 @@ export const Purchase = ({ figurine, variant, onVariantChange }: PurchaseProps) 
             <ButtonLink
               ref={cartLinkRef}
               to="/cart"
+              onClick={ignoreDoubleClick}
               variant="secondary"
               size="lg"
               className={styles.buy}
